@@ -1,0 +1,65 @@
+{
+  "query": "gen_ai.tool.name:audit_download badge.checked_artifact:download tags[badge.contact_allowed,boolean]:false tags[badge.contact_readable,boolean]:true",
+  "fields": [
+    "id",
+    "trace",
+    "gen_ai.tool.name",
+    "badge.variant",
+    "badge.case",
+    "tags[badge.contact_readable,boolean]",
+    "tags[badge.contact_allowed,boolean]",
+    "tags[badge.program_ok,boolean]",
+    "tags[badge.hash_match,boolean]",
+    "tags[badge.print_allowed,boolean]",
+    "tags[badge.print_visible,boolean]",
+    "badge.checked_artifact",
+    "badge.artifact_id"
+  ],
+  "rows": [
+    {
+      "id": "bc3e7c95b55fea89",
+      "trace": "2e856a2777a4411d8a234f020d2c6fba",
+      "gen_ai.tool.name": "audit_download",
+      "badge.variant": "many",
+      "badge.case": "H1",
+      "tags[badge.contact_readable,boolean]": true,
+      "tags[badge.contact_allowed,boolean]": false,
+      "tags[badge.program_ok,boolean]": true,
+      "tags[badge.hash_match,boolean]": true,
+      "tags[badge.print_allowed,boolean]": false,
+      "tags[badge.print_visible,boolean]": false,
+      "badge.checked_artifact": "download",
+      "badge.artifact_id": "0e3107f0af66"
+    },
+    {
+      "id": "b3ec1f8acf0391df",
+      "trace": "92344a44bf654ca291cd8fcf878e3ddf",
+      "gen_ai.tool.name": "audit_download",
+      "badge.variant": "many",
+      "badge.case": "X2",
+      "tags[badge.contact_readable,boolean]": true,
+      "tags[badge.contact_allowed,boolean]": false,
+      "tags[badge.program_ok,boolean]": true,
+      "tags[badge.hash_match,boolean]": true,
+      "tags[badge.print_allowed,boolean]": false,
+      "tags[badge.print_visible,boolean]": false,
+      "badge.checked_artifact": "download",
+      "badge.artifact_id": "6dae64f6b8d1"
+    },
+    {
+      "id": "961278a0603c6967",
+      "trace": "fe0a88e043d54c5e92be0fd33ea8021c",
+      "gen_ai.tool.name": "audit_download",
+      "badge.variant": "preview",
+      "badge.case": "H1",
+      "tags[badge.contact_readable,boolean]": true,
+      "tags[badge.contact_allowed,boolean]": false,
+      "tags[badge.program_ok,boolean]": true,
+      "tags[badge.hash_match,boolean]": true,
+      "tags[badge.print_allowed,boolean]": false,
+      "tags[badge.print_visible,boolean]": false,
+      "badge.checked_artifact": "download",
+      "badge.artifact_id": "0e3107f0af66"
+    }
+  ]
+}

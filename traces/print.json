@@ -1,0 +1,35 @@
+{
+  "query": "gen_ai.tool.name:verify_repair badge.checked_artifact:repaired tags[badge.print_visible,boolean]:true",
+  "fields": [
+    "id",
+    "trace",
+    "gen_ai.tool.name",
+    "badge.variant",
+    "badge.case",
+    "tags[badge.contact_readable,boolean]",
+    "tags[badge.contact_allowed,boolean]",
+    "tags[badge.program_ok,boolean]",
+    "tags[badge.hash_match,boolean]",
+    "tags[badge.print_allowed,boolean]",
+    "tags[badge.print_visible,boolean]",
+    "badge.checked_artifact",
+    "badge.artifact_id"
+  ],
+  "rows": [
+    {
+      "id": "b3d6ae741dc27a48",
+      "trace": "27596c888c534911bbd87d136235dbf5",
+      "gen_ai.tool.name": "verify_repair",
+      "badge.variant": "checked",
+      "badge.case": "MiraCard",
+      "tags[badge.contact_readable,boolean]": false,
+      "tags[badge.contact_allowed,boolean]": false,
+      "tags[badge.program_ok,boolean]": true,
+      "tags[badge.hash_match,boolean]": null,
+      "tags[badge.print_allowed,boolean]": null,
+      "tags[badge.print_visible,boolean]": true,
+      "badge.checked_artifact": "repaired",
+      "badge.artifact_id": "d65eae243ae3"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.420
+Mira wanted her email hidden here,
+but not in the code.
+
+00:00:03.630 --> 00:00:05.090
+My agent got it right.
+
+00:00:05.170 --> 00:00:07.070
+Then my safety check put it back.
+
+00:00:07.140 --> 00:00:08.680
+Sentry showed me why.
+
+00:00:08.930 --> 00:00:11.190
+The model said it would
+cover the code,
+
+00:00:11.220 --> 00:00:12.880
+but then it covered the text.
+
+00:00:13.360 --> 00:00:15.320
+And my checker trusted the plan.
+
+00:00:15.520 --> 00:00:17.630
+It actually rejected the right file,
+
+00:00:17.660 --> 00:00:19.220
+and passed the wrong one.
+
+00:00:19.840 --> 00:00:21.970
+But ask to keep the email in print,
+
+00:00:22.000 --> 00:00:24.420
+and that exact same file is right.
+
+00:00:25.380 --> 00:00:27.470
+So I told Sentry to flag any repair
+
+00:00:27.500 --> 00:00:29.790
+that brings the printed
+address back.
+
+00:00:30.150 --> 00:00:31.820
+I tried Mira’s request again,
+
+00:00:31.850 --> 00:00:33.350
+and it opened this issue.
+
+00:00:33.780 --> 00:00:36.170
+So now the model suggests an edit,
+
+00:00:36.200 --> 00:00:37.950
+and Python checks the file.
+
+00:00:38.070 --> 00:00:39.550
+Tia’s copy is ready.
+
+00:00:39.760 --> 00:00:42.360
+But Mira’s card still gives out
+her email,
+
+00:00:42.390 --> 00:00:44.510
+so the agent waits for her okay.
+
+00:00:45.090 --> 00:00:46.790
+But what if I just click yes?
+
+00:00:46.860 --> 00:00:49.940
+In thirty tests, that let
+seven wrong files through.
+
+00:00:50.100 --> 00:00:51.420
+One more than before.
+
+00:00:51.590 --> 00:00:52.940
+Look at Remy’s badge.
+
+00:00:53.080 --> 00:00:54.540
+The email’s right there,
+
+00:00:54.600 --> 00:00:56.930
+and the code Remy asked to keep
+is gone.
+
+00:00:57.200 --> 00:00:58.290
+So I say no.
+
+00:00:58.640 --> 00:01:00.950
+Keep both codes. Hide the email.
+
+00:01:01.250 --> 00:01:04.220
+Now I can check the new copy
+before I approve it.
+
+00:01:04.620 --> 00:01:08.060
+In my simulation, the reviewer
+got every request right.
+
+00:01:08.590 --> 00:01:12.050
+That gave me twenty-five
+correct files, and five questions.
+
+00:01:13.050 --> 00:01:14.890
+If I scan Remy’s badge now,
+
+00:01:14.920 --> 00:01:16.350
+I get the contact card.
+
+00:01:16.610 --> 00:01:17.970
+Just as requested.

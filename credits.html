@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and methods | Fieldwork</title>
+<link rel="icon" href="fieldwork.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reader/print.css">
+<style>
+body{background:#fbfcff}
+main{width:min(780px,90%);margin:clamp(40px,6vw,90px) auto}
+h1,h2{font-weight:770;line-height:1.1;letter-spacing:-.045em;text-align:left;text-wrap:balance}
+h1{font-size:clamp(43px,6.2vw,76px);margin:0 0 20px}
+h2{font-size:clamp(29px,3.7vw,40px);margin:40px 0 18px;border-top:1px solid var(--rule);padding-top:28px}
+p,li{font-size:clamp(17px,1.7vw,19px);line-height:1.6}
+p{margin-bottom:13px}
+ul{padding-left:24px}
+li{padding-left:4px;margin-bottom:12px}
+main a{display:inline;text-decoration:underline;text-underline-offset:3px;color:var(--cobalt);font-weight:625}
+main a:hover{text-decoration-thickness:2px}
+main code{font:92% Plex,monospace;overflow-wrap:anywhere}
+.dek{font:500 clamp(23px,2.6vw,30px)/1.28 Newsreader,serif}
+</style></head>
+<body>
+<header class="masthead"><a class="brand" href="index.html" aria-label="Fieldwork home"><span class="burst" aria-hidden="true"></span>Fieldwork</a><nav class="main-nav" aria-label="Explore"><a href="index.html">Demo</a><a href="traces.html">Sentry<span class="wide"> traces</span></a></nav></header>
+<main>
+<h1>Sources and methods</h1>
+<p class="dek">The people and conference are fictional. The scanner reads real QR codes. The model calls, exported files, Sentry screenshots and timings come from actual runs.</p>
+<h2>The photographs</h2>
+<p>I used OpenAI image generation for five scenes with fictional names, addresses and empty squares for the codes. I printed scannable codes in those spaces. <a href="https://www.reportlab.com/">ReportLab</a> supplied the QR symbols. Each contact code holds a fictional vCard, the kind of contact record a phone can save. Each program code holds a placeholder URL. Both use <code>example.invalid</code>.</p>
+<p>The browser checks the original PNG’s SHA-256 digest before scanning it locally. It sends no images, never opens the decoded links and needs no camera. Video frames, thumbnails and article illustrations are for viewing. Use the PNG downloads for independent scans.</p>
+<h2>What the tests cover</h2>
+<p>A registered layout identifies the line of print and the two QR regions in each image. The Python checker verifies the source, decodes both codes, checks every covered pixel and compares the remaining pixels with the original. The separate grader checks both the full frame and the individual QR areas.</p>
+<p>Separate sessions of the same model family wrote the synthetic requests and expected results without seeing the implementation. The original study used 36 requests on three badges. The follow-up used 30 more on five familiar badges. Every second pass used the same cases in reverse order. These small tests do not establish a failure rate for real customers.</p>
+<p>In the first follow-up, no one answered the prompts. Pending requests count as unfinished. In a separate <a href="index.html#matched">comparison</a> I tried approving everything, then tested a scripted reviewer. A separate model session saw only the requests. I saved its decisions before scoring them. All 30 matched the key. No person took part in that simulation. The prototype trusts the person at the terminal.</p>
+<p>For the <a href="index.html#new-requests">human exercise</a>, an AI assistant wrote 12 new fictional requests and saved the answer key before either workflow ran. The 48 local runs used the same five layouts in two opposite orders. I reviewed the eight first-pass proposals that required approval without seeing the key. Each showed the request, the file and what others could read or scan. I knew the earlier failures. I didn’t review replacements.</p>
+<p>The browser recorded 81.831 seconds over eight decisions with no pauses. Time ran from each image loading to confirmation. The public <a href="desk.html">review exercise</a> uses the same files, wording, order and first decisions. It shows feedback at the end. Your responses stay in your tab.</p>
+<p>All 120 scripted review trials ran locally. The <a href="traces.html#monitor">monitor test</a> used four new Sentry traces. I recorded whether the email was visible before and after each repair. Only Mira’s repair uncovered the printed address. The issue resolved automatically. I disabled the monitor.</p>
+<p>The <a href="traces.html#monitor-replay">offline replay</a> uses 84 local traces from the old checker. I compared the 30 follow-up requests and 12 new ones separately on each pass. To find matching files I compared full SHA-256 hashes. To compare actions I checked the exact model replies, tool names, arguments and results in sequence. The requests, trace IDs and timings can differ.</p>
+<h2>Model and tools</h2>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3-4B-Instruct-2507</a> with <a href="https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF">Unsloth’s Q4_K_M weights</a>, running through <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> and <a href="https://github.com/abetlen/llama-cpp-python">llama-cpp-python</a> 0.3.19. The kit excludes the weights.</li>
+<li><a href="https://opencv.org/">OpenCV</a> 4.11.0, <a href="https://numpy.org/">NumPy</a> 2.1.1 and <a href="https://github.com/zxing-cpp/zxing-cpp">ZXing-C++</a> 2.3.0 for the Python reader and file checks.</li>
+<li><a href="https://docs.sentry.io/platforms/python/agent-tracing/manual-instrumentation/">Sentry Agent Tracing</a> with Python SDK 3.1.0. The <a href="traces.html">trace explorer</a> pairs the local SDK records with selected fields read back from Sentry and screenshots of the same runs. The <a href="checks.html">32-file comparison</a> uses separate offline records.</li>
+</ul>
+<h2>Video and writing</h2>
+<p>The <a href="run.mp4">video</a> shows real browser scans, close-ups of Sentry with highlights and a screen recording of two fresh requests on a warm CPU. The final scan uses a byte-identical copy of the saved PNG. The two filmed model calls ran separately from the 14 Sentry traces. Remy’s browser replay scans the two recorded files and waits for a new approval. <a href="https://playwright.dev/">Playwright</a> drove Brave. <a href="https://ffmpeg.org/">FFmpeg</a> assembled the video. AI tools drafted the article and helped develop and test the code. <a href="transcript.txt">Read the transcript</a>.</p>
+<p>I used the Eponine voice in <a href="https://huggingface.co/kyutai/pocket-tts-without-voice-cloning">Kyutai Pocket TTS</a> to synthesize the narration on my computer. I edited the pauses and matched the levels across takes. The <a href="https://huggingface.co/kyutai/tts-voices/blob/main/vctk/p262_023_enhanced.wav">voice sample</a> comes from <a href="https://doi.org/10.7488/ds/2645">CSTR VCTK Corpus 0.92</a> by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald (University of Edinburgh, 2019). Both the model and the <a href="https://huggingface.co/kyutai/tts-voices#vctk">voice source</a> use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<h2>Browser components</h2>
+<p>The scanner uses <a href="https://github.com/Sec-ant/zxing-wasm">zxing-wasm</a> 3.1.9, with the original reader module embedded for offline use. The demo loads its scripts, fonts and images locally.</p>
+<ul>
+<li><a href="reader/zxing-wasm-LICENSE.txt">zxing-wasm license</a> and <a href="licenses/zxing-wrapper.txt">C++ wrapper license</a></li>
+<li><a href="licenses/zxing-cpp.txt">ZXing-C++ license</a> and <a href="licenses/zint-backend.txt">Zint backend license</a> with its <a href="licenses/zint.txt">project notice</a></li>
+<li>Typefaces via <a href="https://fontsource.org/">Fontsource</a>, with licenses for <a href="licenses/dm-sans.txt">DM Sans</a>, <a href="licenses/newsreader.txt">Newsreader</a> and <a href="licenses/ibm-plex-mono.txt">IBM Plex Mono</a></li>
+</ul>
+</main>
+<footer class="end">
+  <div><strong>Fieldwork</strong> <span>Five synthetic badges. All names and addresses are fictional.</span></div>
+  <div><a href="index.html">Demo</a><a href="traces.html">Sentry traces</a><a href="fieldwork.zip" download>Code and evidence</a></div>
+</footer></body></html>

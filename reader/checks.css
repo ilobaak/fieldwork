@@ -1,0 +1,85 @@
+[hidden]{display:none!important}
+.case-page{width:min(1120px,91%);margin:clamp(34px,5vw,71px) auto 90px}
+.case-page h1{font-size:clamp(40px,5.2vw,73px);line-height:1.07;letter-spacing:-.053em;text-align:left;margin:0;font-weight:785}
+#misses{color:var(--bad)}
+.dek{max-width:57ch;font:500 clamp(22px,2.1vw,30px)/1.22 Newsreader,serif;margin:18px 0 37px;letter-spacing:-.015em}
+.tally,.judge,.pass,#total,#stages,.copies figcaption{display:flex;align-items:center;gap:13px}
+.tally{flex-wrap:wrap;gap:12px 23px}
+.judge,#stages{gap:0;border-radius:999px;padding:4px;background:#fff;border:1px solid #bdd0f2}
+.judge button,#stages button{font-size:16px;min-height:44px;padding:0 19px;border-radius:99px;color:#334977}
+.judge [aria-pressed=true],#stages [aria-pressed=true]{background:var(--cobalt);color:#fff}
+.judge [aria-pressed=false]:hover,#stages [aria-pressed=false]:hover{background:#e8f1ff}
+.pass{font-size:16px;font-weight:690;gap:7px}
+select{border:1px solid #aabce2;border-radius:5px;background:#fff;color:var(--ink);font:inherit;padding:7px;min-height:44px}
+#total{margin-left:auto;font-weight:730;line-height:1.19;letter-spacing:-.04em;font-size:clamp(21px,2.2vw,33px);font-variant-numeric:tabular-nums}
+#cases{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:22px}
+#cases button{min-height:43px;font:600 16px/1 DM,sans-serif;letter-spacing:.015em;display:flex;gap:10px;border-radius:5px;border:1px solid;color:var(--good);background:#e4f4eb;border-color:#81bda3}
+#cases svg{width:17px;stroke-width:2.7px}
+#cases button.miss{background:#ffe5df;color:#942018;border-color:#dc8175}
+#cases button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink);font-weight:800}
+#cases button:hover{box-shadow:inset 0 0 0 2px var(--cobalt)}
+.key a{display:inline;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+#counterpart{margin-top:16px;padding-top:16px;border-top:1px solid #b0c4e4}
+#counterpart h3{font-size:19px;line-height:1.2;letter-spacing:-.022em}
+#counterpart blockquote{font-size:19px;line-height:1.26;background:#f6f9ff;box-shadow:none;transform:none;margin-top:10px;padding:13px 17px}
+#counterpart a{margin:3px 0 0}
+#title:focus-visible{outline:none;color:var(--cobalt)}
+#title{scroll-margin-top:40px}
+@media(max-width:740px){#counterpart blockquote{font-size:18px}}
+.key{font-size:15px;font-weight:570;color:#405481;margin-top:13px}
+#record{display:grid;grid-template-columns:1fr 1.12fr;gap:62px;margin-top:38px;padding:36px 0 40px;border-block:1px solid #b0c4e4;scroll-margin-top:12px}
+h2{font-size:clamp(28px,2.9vw,39px);letter-spacing:-.04em;line-height:1.15;font-weight:755}
+blockquote{font-size:clamp(20px,2vw,24px);padding:19px 22px 16px;background:var(--lemon);margin-top:16px;box-shadow:0 5px 19px -12px #14337358;transform:rotate(-.7deg)}
+dl{margin:22px 0 18px}
+dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #c2d1ed;font-size:17px;padding:9px 0}
+dl div:last-child{border-bottom:1px solid #c2d1ed}
+dd{margin:0;font-weight:700;text-align:right}
+#finding,aside p{font-size:18px;line-height:1.48}
+#finding{font-weight:650}
+.links{margin-top:12px}
+#stages{width:max-content;margin:0 auto 16px}
+#stages button{min-width:122px;font-size:15px}
+.copies{min-width:0;align-self:start}
+.copies figure{background:#fff;border-radius:5px;box-shadow:0 6px 30px -16px #15367265;padding:10px 10px 0}
+.copies img{width:100%;height:auto;display:block}
+.copies figcaption{padding:6px 8px;justify-content:space-between;line-height:1.2}
+.copies figcaption a{margin:0;white-space:nowrap}
+#hash{font:13px/1.43 Plex,monospace;color:#375087;margin-top:15px;overflow-wrap:anywhere}
+aside{padding-top:36px;max-width:72ch}
+aside p{margin-top:14px}
+aside p a{display:inline;text-decoration:underline}
+aside .links{margin-top:28px}
+@media(max-width:940px){
+ #total{width:100%}
+ #record{gap:24px}
+ #cases button{font-size:15px;gap:5px}
+ .copies figcaption{font-size:14px}
+ dl div{font-size:15px}
+}
+@media(max-width:740px){
+ #record{grid-template-columns:1fr;margin-top:25px;padding:24px 0}
+ .case-page{width:90%;margin-top:24px}
+ .dek{font-size:21px;margin:15px 0 24px}
+ .judge{width:100%;justify-content:stretch}
+ .judge button{flex:1;font-size:15px;min-height:44px;padding:2px}
+ #cases{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+ #cases button{min-height:44px}
+ #total{width:auto;margin-left:auto;font-size:21px}
+ .pass{font-size:14px}
+ .pass span{display:none}
+ .tally{gap:12px 5px}
+ .key a{display:inline;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+#counterpart{margin-top:16px;padding-top:16px;border-top:1px solid #b0c4e4}
+#counterpart h3{font-size:19px;line-height:1.2;letter-spacing:-.022em}
+#counterpart blockquote{font-size:19px;line-height:1.26;background:#f6f9ff;box-shadow:none;transform:none;margin-top:10px;padding:13px 17px}
+#counterpart a{margin:3px 0 0}
+#title:focus-visible{outline:none;color:var(--cobalt)}
+#title{scroll-margin-top:40px}
+@media(max-width:740px){#counterpart blockquote{font-size:18px}}
+.key{font-size:14px}
+ .links{gap:5px 12px}
+ #finding,aside p{font-size:17px}
+ #hash{font-size:12px}
+ .copies figcaption{padding-inline:1px}
+}
+@media(max-width:375px){.judge button{font-size:13px}#total{font-size:17px}.case-page h1{font-size:36px}.links .under{font-size:14px}}

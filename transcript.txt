@@ -1,0 +1,50 @@
+My AI agent hid an email. Its safety check put it back.
+Fieldwork · 79 seconds · English
+
+0:00   Mira wanted her email hidden here, but not in the code.
+
+0:03   My agent got it right. Then my safety check put it back.
+
+0:07   Sentry showed me why.
+
+0:09   The model said it would cover the code, but then it covered the text. And my checker trusted the plan.
+
+0:15   It actually rejected the right file, and passed the wrong one.
+
+0:19   But ask to keep the email in print, and that exact same file is right.
+
+0:25   So I told Sentry to flag any repair that brings the printed address back. I tried Mira’s request again, and it opened this issue.
+
+0:33   So now the model suggests an edit, and Python checks the file. Tia’s copy is ready.
+
+0:39   But Mira’s card still gives out her email, so the agent waits for her okay.
+
+0:45   But what if I just click yes? In thirty tests, that let seven wrong files through. One more than before.
+
+0:51   Look at Remy’s badge. The email’s right there, and the code Remy asked to keep is gone.
+
+0:57   So I say no. Keep both codes. Hide the email. Now I can check the new copy before I approve it.
+
+1:04   In my simulation, the reviewer got every request right. That gave me twenty-five correct files, and five questions.
+
+1:13   If I scan Remy’s badge now, I get the contact card. Just as requested.
+
+What appears on screen
+
+0:00   Mira wants the address hidden under her name. People should still be able to scan her contact card. The draft does both. My check rejects it, uncovers the email and blocks the code.
+
+0:07   Sentry Conversations shows the model call remove_contact_code_only() followed by cover("email"). The checker trusted the first call. Repairing and rechecking took 245 ms and 367 ms. The wrong download ends in the same state as a second request that explicitly asks for visible print.
+
+0:25   A new Sentry trace records print_before false and print_visible true on the same verification span. The metric issue shows a count of one. Two unchanged controls and a correction in the other direction did not match.
+
+0:33   The revised agent runs on a warm local CPU. Tia asked for a private copy, so the agent can save it. Mira’s proposed copy still shares an address by QR. The agent stops and waits for her permission.
+
+0:45   On 30 follow-up requests the old checker saved six wrong files. With no reply, the revised agent held 19 proposals. Approving every proposal released seven wrong files.
+
+0:51   Remy asks for both codes and no printed email. The browser replays the proposed edit and its replacement. The reviewer rejects the first version and approves the corrected one.
+
+1:04   Sentry shows a new approval for the replacement. The script accepted 12 proposals, corrected four and asked three more questions. Including the four new approvals, it made 23 decisions. Its choices matched all 30 answers.
+
+1:12   The browser reads the approved PNG. The two outlines mark the contact card and the program. The printed email stays covered.
+
+All photos and addresses are fictional. These are real recordings, with synthetic narration. See credits.html for the voice, tools and licenses.

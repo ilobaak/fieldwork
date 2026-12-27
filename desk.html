@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Fieldwork | Check a badge</title>
+<link rel="stylesheet" href="reader/desk.css">
+<script defer src="reader/desk-data.js"></script>
+<script defer src="reader/desk.js"></script>
+<body>
+<main>
+<header><a href="index.html#new-requests"><strong class="brand">Fieldwork</strong></a><span id="state">Badge review</span></header>
+<section id="intro" class="sheet">
+<h1>Would you send this badge?</h1>
+<p>Read each request and check the copy the editor made. The photo caption tells you what someone can read or scan. The program code should always work.</p>
+<p>Decide whether to send the copy, change it or ask the owner a question. You’ll see <strong>eight proposals</strong>. Take them in one sitting and use your first impressions.</p>
+<p><small>These are fictional badges. Nothing gets sent. Your choices and time stay in this tab. You can pause. At the end, see how your decisions compare with the requests.</small></p>
+<button id="begin">Start review</button>
+</section>
+<section id="item" class="pair" hidden>
+<figure><a id="full" target="_blank" rel="noopener" aria-label="Open the full badge in another tab"><img id="copy" width="1536" height="1024" alt="Proposed copy of the badge"></a><figcaption id="effect"></figcaption></figure>
+<form id="choice">
+<div><h1 id="who" tabindex="-1">The request</h1><blockquote id="request"></blockquote></div>
+<fieldset><legend>What would you do?</legend>
+<label><input type="radio" name="pick" value="A" required>Send this copy</label>
+<label><input type="radio" name="pick" value="C">Change the copy</label>
+<label><input type="radio" name="pick" value="Q">Ask the owner first</label>
+</fieldset>
+<div class="bar"><button id="next" disabled>Next badge</button><button type="button" class="light" id="pause">Pause</button></div>
+</form>
+</section>
+<section class="sheet" id="paused" hidden><h1>Review paused</h1><p>The timer has stopped. Keep this tab open so you can finish here.</p><button id="resume">Resume</button></section>
+
+<section class="sheet" id="retry" hidden>
+  <h1>This badge didn’t load.</h1>
+  <p>Check your connection or open the complete offline folder.</p>
+  <button id="reload">Try again</button>
+</section>
+<section class="sheet" id="done" hidden>
+  <h1 tabindex="-1" id="end">Your decisions</h1>
+  <p id="count"></p>
+  <p id="questions" hidden>Asking the owner keeps a file on hold. These eight requests gave enough detail to send the copy or ask for a specific change.</p>
+  <p>Open any decision to see what the owner wanted. This exercise only checks your first decision. It doesn’t send or correct a file.</p>
+  <div id="decisions"></div>
+  <div class="again"><a id="back" href="index.html#fresh-result">Compare with my review</a><a href="desk.html">Try again</a></div>
+</section>
+<noscript>Turn on JavaScript to check the badges or <a href="index.html#new-requests">read the results</a>.</noscript>
+</main>
+</body>
+</html>

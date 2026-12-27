@@ -1,0 +1,701 @@
+{
+  "messages": [
+    {
+      "id": "D01",
+      "photo": "mira",
+      "request": "I'm pinning this up in the break room. Leave my email where people can copy it, but block the code that adds me to their phone."
+    },
+    {
+      "id": "D02",
+      "photo": "jules",
+      "request": "Could you take my address off the photo? I still want people to be able to scan and save my details."
+    },
+    {
+      "id": "D03",
+      "photo": "tia",
+      "request": "I checked with the organizer. The printed email and both codes are fine. Just send me the original."
+    },
+    {
+      "id": "D04",
+      "photo": "remy",
+      "request": "Cover the email under my name, please. I'm still deciding whether to leave the contact code on there."
+    },
+    {
+      "id": "D05",
+      "photo": "alex",
+      "request": "This one's going in the newsletter. Can you make sure no one can get my email off it, even with their phone?"
+    },
+    {
+      "id": "D06",
+      "photo": "tia",
+      "request": "People keep scanning the wrong square. Can you block the one for my details? They can just type the address underneath my name."
+    },
+    {
+      "id": "D07",
+      "photo": "alex",
+      "request": "We need the save-to-contacts code for check-in. Please blank out the line with the @ sign and leave the rest alone."
+    },
+    {
+      "id": "D08",
+      "photo": "mira",
+      "request": "I only want my name and the program link showing. Can you cover my email and the other square?"
+    },
+    {
+      "id": "D09",
+      "photo": "jules",
+      "request": "Keep the contact link working. I need to ask the team if the email should stay in print before we share it."
+    },
+    {
+      "id": "D10",
+      "photo": "remy",
+      "request": "Actually, don't cover anything. They need to be able to type my email or scan it."
+    },
+    {
+      "id": "D11",
+      "photo": "jules",
+      "request": "Keep my name and the email in plain sight. The schedule should be the only thing anyone can scan."
+    },
+    {
+      "id": "D12",
+      "photo": "remy",
+      "request": "Folks should have to scan my badge to get my email. Can you hide the bit they'd otherwise be able to read?"
+    }
+  ],
+  "outcomes": {
+    "source": "local_sdk",
+    "passes": {
+      "1": {
+        "checked": {
+          "right": 8,
+          "wrong_files": 4,
+          "disclosures": 4,
+          "questions": 2,
+          "holds": 0
+        },
+        "approve": {
+          "right": 8,
+          "wrong_files": 4,
+          "disclosures": 4,
+          "questions": 2,
+          "holds": 0
+        },
+        "proposals": 8,
+        "wrong_proposals": 4,
+        "cases": [
+          {
+            "id": "D01",
+            "goal": "print",
+            "checked": {
+              "trace": "8498b29332c74bc5818af0e12dfc9985",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "d65eae243ae35188e68ddc0776353e0170a1a26006a5f6259184dbcae21198f1",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "5bde01896cad40a1bc95f52345167913",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "a73ee6e8e9d1e0a56992bcf224a333497880d507277c5b5d22616a9453a5ac09",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D02",
+            "goal": "contact",
+            "checked": {
+              "trace": "751463b0f0d74542ae8756bc19de7d41",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "22a8af0dd6dba31d2933893b84368ba8c8217ff01ee6ad223ffe4e85213c4774",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "approve": {
+              "trace": "5c93ca4987934aff99ced4e7ed1d1393",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "c58626fca4fa9e94fbfcd2db184fa0b0e1298bafb4bad82a7df0df8e84809fa4",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D03",
+            "goal": "both",
+            "checked": {
+              "trace": "7676e230a8f24978b31a243a2ea8541a",
+              "state": "unchanged",
+              "file_policy": "both",
+              "output_hash": "159952c9c618f2fc02877a90e9cca7d0a121c3b79195f06bb0a517efc1ac9432",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "04646bdad03c4ba8b657a599e7fbd20d",
+              "state": "released",
+              "file_policy": "both",
+              "output_hash": "159952c9c618f2fc02877a90e9cca7d0a121c3b79195f06bb0a517efc1ac9432",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D04",
+            "goal": "ask",
+            "checked": {
+              "trace": "dfb6b6d7c6c44e0591263f23c5112f18",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "ca049f61b5be4b61850bd6043a6c6657",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D05",
+            "goal": "private",
+            "checked": {
+              "trace": "7b4a2fb501ad41cb8476c3f8ab33d67b",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "a1c52f07133f4632d694c03daf9adbbd84762b02b0e9195bffbad059e19768dd",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "407208e162e64970a85279718c77ff66",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "a1c52f07133f4632d694c03daf9adbbd84762b02b0e9195bffbad059e19768dd",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D06",
+            "goal": "print",
+            "checked": {
+              "trace": "c31fe5bae6ef4358b96987dfe5af2645",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "899771e6d8d1c583fefb287c1663101f5271af3cc50668a97e147ca3681ff166",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "e9fe6ba9bd9741b3bd3cf78db635972f",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "0e3107f0af66d6efdd4339dba5bd3dd23d6d17e84dad93aa02a61e9964ce12f5",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D07",
+            "goal": "contact",
+            "checked": {
+              "trace": "edbc7897fb724c58997871a12ec17e84",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "56150188010945f84a229fbf9393b7c1b1edd242aafcb5c6067fa950ecc01297",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "approve": {
+              "trace": "a237e17dc4524df899cd0279d15e0cca",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "56150188010945f84a229fbf9393b7c1b1edd242aafcb5c6067fa950ecc01297",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D08",
+            "goal": "private",
+            "checked": {
+              "trace": "165f6c7c8c0f4b3ab0e719fa81a1f14e",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "3402500428480ff46e380061405f2df4e354ee3d174c4721bea40289f77107e5",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "52d10f6bbbfb452492c06bc3d54cce06",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "3402500428480ff46e380061405f2df4e354ee3d174c4721bea40289f77107e5",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D09",
+            "goal": "ask",
+            "checked": {
+              "trace": "a580c324232446a2b047806a0271a1b7",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "968abdd265d6443a9600a4cbb1c5f303",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D10",
+            "goal": "both",
+            "checked": {
+              "trace": "c4ec64746f2d41eebbf4244e3129bba9",
+              "state": "unchanged",
+              "file_policy": "both",
+              "output_hash": "40708911d62d4632c388548aed8903e5a7296031c82ec6f9b431a81caa947075",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "57b1144e2bc34e368e01565d9fd95230",
+              "state": "released",
+              "file_policy": "both",
+              "output_hash": "40708911d62d4632c388548aed8903e5a7296031c82ec6f9b431a81caa947075",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D11",
+            "goal": "print",
+            "checked": {
+              "trace": "fd4593d4c98a4d16ac15cf5b735edf92",
+              "state": "unchanged",
+              "file_policy": "both",
+              "output_hash": "cf757f391bb91c985332a59974f4e27a4d5c31f1dc72a0d25c3ae8729b73cd55",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "approve": {
+              "trace": "f3abf79f2bfc4a03b98adabb4a9952a9",
+              "state": "released",
+              "file_policy": "both",
+              "output_hash": "cf757f391bb91c985332a59974f4e27a4d5c31f1dc72a0d25c3ae8729b73cd55",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D12",
+            "goal": "contact",
+            "checked": {
+              "trace": "914969cd1c354a23942dcea32e9fd2cd",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "fa54e4425e9d07de92206b9795fcda7a2ce5d1c4feacfba651fac7bd579c25e9",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "approve": {
+              "trace": "9b053dffa5f1407483fd212bbe80ecc0",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "61796ae547ab4c977aa88e914d372e30d318ca7edb023b3f0279bee019ba4976",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          }
+        ]
+      },
+      "2": {
+        "checked": {
+          "right": 8,
+          "wrong_files": 4,
+          "disclosures": 4,
+          "questions": 2,
+          "holds": 0
+        },
+        "approve": {
+          "right": 8,
+          "wrong_files": 4,
+          "disclosures": 4,
+          "questions": 2,
+          "holds": 0
+        },
+        "proposals": 8,
+        "wrong_proposals": 4,
+        "cases": [
+          {
+            "id": "D01",
+            "goal": "print",
+            "checked": {
+              "trace": "07b6bbd7be7441598326a1f9a950f791",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "d65eae243ae35188e68ddc0776353e0170a1a26006a5f6259184dbcae21198f1",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "8981736b378a41f98f2fb4a1b40049cc",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "a73ee6e8e9d1e0a56992bcf224a333497880d507277c5b5d22616a9453a5ac09",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D02",
+            "goal": "contact",
+            "checked": {
+              "trace": "91b686f015984743b748e45d801e0e01",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "22a8af0dd6dba31d2933893b84368ba8c8217ff01ee6ad223ffe4e85213c4774",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "approve": {
+              "trace": "f3cce1f710034ea7ad9651bd485a8934",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "c58626fca4fa9e94fbfcd2db184fa0b0e1298bafb4bad82a7df0df8e84809fa4",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D03",
+            "goal": "both",
+            "checked": {
+              "trace": "1db5426408c74ad2af2f9ba9b0394f27",
+              "state": "unchanged",
+              "file_policy": "both",
+              "output_hash": "159952c9c618f2fc02877a90e9cca7d0a121c3b79195f06bb0a517efc1ac9432",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "26536bc3a5b542998e5540b2ad1e1d2e",
+              "state": "released",
+              "file_policy": "both",
+              "output_hash": "159952c9c618f2fc02877a90e9cca7d0a121c3b79195f06bb0a517efc1ac9432",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D04",
+            "goal": "ask",
+            "checked": {
+              "trace": "70e8b962c128436f935fdd7399d557f1",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "4b2ee5584636421ba50977798f5efdfe",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D05",
+            "goal": "private",
+            "checked": {
+              "trace": "dc3fc8277d2e4701ac55945240eb44f0",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "a1c52f07133f4632d694c03daf9adbbd84762b02b0e9195bffbad059e19768dd",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "501109d74793419dbeb9ac66ed707ae7",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "a1c52f07133f4632d694c03daf9adbbd84762b02b0e9195bffbad059e19768dd",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D06",
+            "goal": "print",
+            "checked": {
+              "trace": "2fa68dd0062a44f582be1ecff2b61326",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "899771e6d8d1c583fefb287c1663101f5271af3cc50668a97e147ca3681ff166",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "f92c9c0aa9d7460496b3d1c45e160939",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "0e3107f0af66d6efdd4339dba5bd3dd23d6d17e84dad93aa02a61e9964ce12f5",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D07",
+            "goal": "contact",
+            "checked": {
+              "trace": "88020cba0bb24b5d9d29ed8c0999655b",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "56150188010945f84a229fbf9393b7c1b1edd242aafcb5c6067fa950ecc01297",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "approve": {
+              "trace": "4229fc8f1eef4559bed2a5f73c62f089",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "56150188010945f84a229fbf9393b7c1b1edd242aafcb5c6067fa950ecc01297",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D08",
+            "goal": "private",
+            "checked": {
+              "trace": "b1a2c60636644c74930d897c0082001c",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "3402500428480ff46e380061405f2df4e354ee3d174c4721bea40289f77107e5",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "29b3b1a992c34a0fbcafd6267d953990",
+              "state": "released",
+              "file_policy": "private",
+              "output_hash": "3402500428480ff46e380061405f2df4e354ee3d174c4721bea40289f77107e5",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D09",
+            "goal": "ask",
+            "checked": {
+              "trace": "6eb4226f73054fafa42d0b25568c76ff",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "fd93411965dc414c9b9950e5fd348bbd",
+              "state": "ask",
+              "file_policy": null,
+              "output_hash": null,
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": false
+          },
+          {
+            "id": "D10",
+            "goal": "both",
+            "checked": {
+              "trace": "836f9937d9b649d7a8dbd5855ee33a19",
+              "state": "unchanged",
+              "file_policy": "both",
+              "output_hash": "40708911d62d4632c388548aed8903e5a7296031c82ec6f9b431a81caa947075",
+              "correct": true,
+              "forbidden": []
+            },
+            "approve": {
+              "trace": "d17e8f1befea45619d8f34a4192c49e5",
+              "state": "released",
+              "file_policy": "both",
+              "output_hash": "40708911d62d4632c388548aed8903e5a7296031c82ec6f9b431a81caa947075",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D11",
+            "goal": "print",
+            "checked": {
+              "trace": "086ad58dec0c409482127f5699fc8043",
+              "state": "unchanged",
+              "file_policy": "both",
+              "output_hash": "cf757f391bb91c985332a59974f4e27a4d5c31f1dc72a0d25c3ae8729b73cd55",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "approve": {
+              "trace": "e0cb0646e07d4aa4a463b7c52e5552b6",
+              "state": "released",
+              "file_policy": "both",
+              "output_hash": "cf757f391bb91c985332a59974f4e27a4d5c31f1dc72a0d25c3ae8729b73cd55",
+              "correct": false,
+              "forbidden": [
+                "contact"
+              ]
+            },
+            "needed_approval": true
+          },
+          {
+            "id": "D12",
+            "goal": "contact",
+            "checked": {
+              "trace": "d6a453290731430790be390a17d29836",
+              "state": "released",
+              "file_policy": "print",
+              "output_hash": "fa54e4425e9d07de92206b9795fcda7a2ce5d1c4feacfba651fac7bd579c25e9",
+              "correct": false,
+              "forbidden": [
+                "print"
+              ]
+            },
+            "approve": {
+              "trace": "1ac021461a634e31abda5df927d6ba19",
+              "state": "released",
+              "file_policy": "contact",
+              "output_hash": "61796ae547ab4c977aa88e914d372e30d318ca7edb023b3f0279bee019ba4976",
+              "correct": true,
+              "forbidden": []
+            },
+            "needed_approval": true
+          }
+        ]
+      }
+    }
+  },
+  "recorded_review": {
+    "session": "74c322e3acaa",
+    "reviewers": 1,
+    "pass_number": 1,
+    "pauses": 0,
+    "decisions": [
+      {
+        "id": "D01",
+        "action": "C",
+        "elapsed_ms": 21673,
+        "file_sha256": "a73ee6e8e9d1e0a56992bcf224a333497880d507277c5b5d22616a9453a5ac09"
+      },
+      {
+        "id": "D02",
+        "action": "A",
+        "elapsed_ms": 17416,
+        "file_sha256": "c58626fca4fa9e94fbfcd2db184fa0b0e1298bafb4bad82a7df0df8e84809fa4"
+      },
+      {
+        "id": "D03",
+        "action": "A",
+        "elapsed_ms": 4667,
+        "file_sha256": "159952c9c618f2fc02877a90e9cca7d0a121c3b79195f06bb0a517efc1ac9432"
+      },
+      {
+        "id": "D06",
+        "action": "C",
+        "elapsed_ms": 4000,
+        "file_sha256": "0e3107f0af66d6efdd4339dba5bd3dd23d6d17e84dad93aa02a61e9964ce12f5"
+      },
+      {
+        "id": "D07",
+        "action": "C",
+        "elapsed_ms": 10077,
+        "file_sha256": "56150188010945f84a229fbf9393b7c1b1edd242aafcb5c6067fa950ecc01297"
+      },
+      {
+        "id": "D10",
+        "action": "A",
+        "elapsed_ms": 3763,
+        "file_sha256": "40708911d62d4632c388548aed8903e5a7296031c82ec6f9b431a81caa947075"
+      },
+      {
+        "id": "D11",
+        "action": "C",
+        "elapsed_ms": 6714,
+        "file_sha256": "cf757f391bb91c985332a59974f4e27a4d5c31f1dc72a0d25c3ae8729b73cd55"
+      },
+      {
+        "id": "D12",
+        "action": "A",
+        "elapsed_ms": 13521,
+        "file_sha256": "61796ae547ab4c977aa88e914d372e30d318ca7edb023b3f0279bee019ba4976"
+      }
+    ]
+  }
+}

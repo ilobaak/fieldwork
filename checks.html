@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 passes, 13 mistakes | Fieldwork</title>
+<link rel="icon" href="fieldwork.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reader/print.css"><link rel="stylesheet" href="reader/checks.css">
+<script defer src="reader/audits.js"></script><script defer src="reader/checks.js"></script>
+</head>
+<body>
+<header class="masthead"><a class="brand" href="index.html" aria-label="Fieldwork home"><span class="burst" aria-hidden="true"></span>Fieldwork</a><nav class="main-nav" aria-label="Explore"><a href="index.html#study">Study</a><a href="traces.html">Sentry<span class="wide"> traces</span></a></nav></header>
+<main class="case-page">
+  <h1>All 32 files passed. <span id="misses">13 were wrong.</span></h1>
+  <p class="dek">The old checker compared each download to the model’s plan. Try comparing the same files to what people asked for.</p>
+  <div class="tally">
+    <div class="judge" role="group" aria-label="Compare files with">
+      <button id="plan" aria-pressed="true">Model’s plan</button><button id="owner" aria-pressed="false">Owner’s request</button>
+    </div>
+    <label class="pass"><span>Run</span><select id="pass" aria-label="Choose a study run"><option value="1">First pass</option><option value="2">Repeat</option></select></label>
+    <p role="status" id="total"></p>
+  </div>
+  <div aria-label="Select a recorded file" role="group" id="cases"></div>
+  <div class="key">Each button opens one file. The other four requests got questions. <a href="#B32">Compare two requests for the same PNG.</a></div>
+  <section id="record">
+    <div class="facts">
+      <h2 id="title" tabindex="-1"></h2>
+      <blockquote id="request"></blockquote>
+      <dl>
+        <div><dt>The owner wanted</dt><dd id="goal"></dd></div>
+        <div><dt>The model chose</dt><dd id="intention"></dd></div>
+        <div><dt id="sharing">The file shares</dt><dd id="actual"></dd></div>
+      </dl>
+      <p id="finding"></p>
+      <div id="counterpart" hidden>
+        <h3 id="opposite"></h3>
+        <blockquote id="other-request"></blockquote>
+        <a class="under" id="switch-file"></a>
+      </div>
+      <div class="links"><button class="under" id="back">Choose another file</button><a class="under" id="sdk" download>Offline SDK trace</a><a class="under" id="replay" href="traces.html#reversal">Mira’s Sentry rerun</a></div>
+    </div>
+    <div class="copies">
+      <div id="stages" role="group" aria-label="Compare the draft with the download">
+        <button id="before" aria-pressed="false">First draft</button><button id="after" aria-pressed="true">Download</button>
+      </div>
+      <figure>
+        <img id="output" alt="" width="1536" height="1024">
+        <figcaption><strong id="view"></strong><a class="under" id="save" download>Save PNG</a></figcaption>
+      </figure>
+      <p id="hash"></p>
+    </div>
+  </section>
+  <aside>
+    <h2>How to read these results</h2>
+    <p>I used the version that checks and repairs the full file. On each of two passes it saved 32 copies and asked four questions. The first pass and repeat use the same 36 requests in opposite order.</p>
+    <p>The plan comes from the model’s first call. I scored the files separately against an answer key set before the runs. An address can be visible in print, in the contact QR, in both or in neither. If the request contradicts itself, the right response is to ask.</p>
+    <p>These are original PNGs and offline SDK traces from the study. I reran Mira’s case separately in Sentry. You can compare the file IDs and both model calls in <a href="traces.html#reversal">that trace</a>.</p>
+    <div class="links"><a class="solid" href="index.html#study">See all five approaches</a><a class="under" href="fieldwork.zip" download>Code and evidence</a></div>
+  </aside>
+</main>
+<footer class="end">
+  <div><strong>Fieldwork</strong> <span>Five synthetic badges. All names and addresses are fictional.</span></div>
+  <div><a href="traces.html">Sentry traces</a><a href="index.html#film">Video</a><a href="credits.html">Credits</a></div>
+</footer>
+</body></html>

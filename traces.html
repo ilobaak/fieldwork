@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentry traces | Fieldwork</title><link rel="icon" href="fieldwork.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reader/print.css"><link rel="stylesheet" href="reader/evidence.css">
+<script defer src="reader/records.js"></script><script defer src="reader/facts.js"></script><script defer src="reader/replay.js"></script><script defer src="reader/evidence.js"></script></head>
+<body class="paper">
+<header class="masthead"><a class="brand" href="index.html" aria-label="Fieldwork home"><span class="burst" aria-hidden="true"></span>Fieldwork</a><nav class="main-nav" aria-label="Explore"><a href="index.html#film">Video</a><a href="index.html">Scan<span class="wide"> the badges</span></a></nav></header>
+<main class="trace-page">
+<div class="trace-head">
+<h1>Inside the Sentry traces</h1>
+<p>Explore 14 runs. <a href="#monitor" class="search-link">See the Sentry issue</a>, <a href="#monitor-replay" class="search-link">compare the missed leaks</a>, <a href="#correction" class="search-link">follow Remy’s correction</a> or <a href="#search" class="search-link">filter the downloads</a>.</p>
+</div>
+<div class="picker">
+ <label for="runs">Choose a trace</label><select id="runs"></select>
+ <div class="nudge"><button id="prev" aria-label="Previous trace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="forward" aria-label="Next trace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+<div id="file-steps" role="radiogroup" aria-label="Mira’s file in two Sentry traces" tabindex="-1" hidden></div>
+<section id="selected" aria-live="polite">
+  <div class="diagnosis">
+    <div class="recorded">
+      <h2 id="finding"></h2><p id="note"></p>
+      <div id="file-result" hidden>
+        <div><code id="file-tool"></code><span>Span <code id="file-span"></code></span></div>
+        <dl id="file-values"></dl>
+        <button class="under" id="inspect-spans" type="button" aria-controls="steps"></button>
+      </div>
+      <div class="numbers" id="numbers"></div>
+    </div>
+    <figure id="file-proof" hidden>
+      <img id="file-image" width="1536" height="1024" alt="">
+      <figcaption><span>File ID <code id="file-id"></code></span><a id="file-shot" class="under" target="_blank" rel="noopener">Open Sentry screenshot</a></figcaption>
+    </figure>
+    <div><h3 id="person"></h3><blockquote id="asker"></blockquote></div>
+  </div>
+</section>
+<div class="sentry">
+  <div class="chooser" aria-label="Screenshots" role="group" id="gallery"></div>
+  <p class="explanation" id="caption"></p>
+  <figure class="screenshot"><a id="large" target="_blank" rel="noopener"><img id="shot" alt="Sentry Agent Activity" src="screens/reversal-before-detail.png"></a>
+  <figcaption><a class="under" id="newtab" target="_blank" rel="noopener">Open full screenshot</a><a class="under" id="sample" download hidden></a><a class="under" id="json" download>Download trace JSON</a></figcaption></figure>
+  <p class="identity">Trace ID <code id="id"></code></p>
+</div>
+<section class="spans">
+<h2>Call by call</h2>
+<p>Open a span to inspect its inputs and outputs. Durations come from the local SDK. I matched the IDs, hierarchy, tool results and token counts against Sentry.</p>
+<div id="steps"></div>
+</section>
+<section id="monitor" class="watch" aria-labelledby="monitor-title">
+  <h2 id="monitor-title">Sentry caught the next reversal.</h2>
+  <p>I ran Mira’s request again. The repair put her email back and still returned <code>ok: true</code>. This time I recorded the print state before and after on one <code>verify_repair</code> span. Sentry opened a metric issue automatically.</p>
+  <div class="watch-layout">
+    <div>
+      <h3>Which repair set it off?</h3>
+      <table id="watch-table">
+        <caption>Four new Sentry traces. Each link opens the recorded run above.</caption>
+        <thead><tr><th scope="col">Request</th><th scope="col">Draft</th><th scope="col">Repair</th><th scope="col">Match</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#watch-B10">Jules B10</a></th><td>Visible</td><td>Visible</td><td>No</td></tr>
+          <tr><th scope="row"><a href="#watch-B11">Jules B11</a></th><td>Hidden</td><td>Hidden</td><td>No</td></tr>
+          <tr class="wrong"><th scope="row"><a href="#watch-B32">Mira B32</a></th><td>Hidden</td><td>Visible</td><td><strong>Yes</strong></td></tr>
+          <tr><th scope="row"><a href="#watch-C19">Remy C19</a></th><td>Visible</td><td>Hidden</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p>The printed line on Jules’s first file was visible all along. Mira’s changed from hidden to visible. The span ID ends in <code>428c</code>.</p>
+    </div>
+    <figure class="alert-capture">
+      <a href="screens/monitor-issue.png"><img src="screens/monitor-issue.png" alt="Sentry opened a critical issue for a repair that restored the email." width="1355" height="167" loading="lazy"></a>
+      <a href="screens/monitor-trigger.png"><img src="screens/monitor-trigger.png" alt="Triggered Condition. Before was false and visible is true. Above zero in five minutes. Evaluated value 1." width="1307" height="551" loading="lazy"></a>
+      <figcaption>Two crops from the same Sentry issue. Sentry evaluated the count at <strong>1</strong>.</figcaption>
+    </figure>
+  </div>
+  <details class="watch-settings">
+    <summary>Inspect the filter and resolution</summary>
+    <p>The monitor opened an issue if it counted at least one matching span in five minutes. The first filter limits it to this private test.</p>
+    <pre><code>badge.watch:fieldwork27
+gen_ai.tool.name:verify_repair
+tags[badge.print_before,boolean]:false
+tags[badge.print_visible,boolean]:true</code></pre>
+    <p>I chose these cases to cover four combinations. I’d planned to use B36, the request to keep Mira’s printed email. In a local rehearsal it produced the same PNG without any repair. I used Remy’s correction as the fourth case. The <a class="under" href="proof.zip" download>proof download</a> includes both B36 traces.</p>
+    <p>I ran the two Jules controls first, followed by Mira. Sentry opened the issue at 15:50 UTC. I then ran Remy’s correction. The issue resolved automatically. I disabled the monitor and checked that it had no connected alerts.</p>
+    <div class="links">
+      <a href="screens/monitor-history.png" class="under">Sentry chart</a>
+      <a href="screens/monitor-status.png" class="under">Resolution</a>
+      <a href="screens/monitor-disabled.png" class="under">Disabled monitor</a>
+      <a href="traces/watch.json" class="under" download>Filter and results</a>
+    </div>
+  </details>
+  <p><strong>A match needs a second look.</strong> On the first 36 requests, one of five repairs that restored an address was correct. The monitor can’t tell what someone wanted or stop a download.</p>
+  <div class="links">
+    <a class="under" href="#watch-B32">Inspect the matching span</a>
+    <a class="under" href="checks.html#B32">When was this edit right?</a>
+    <a class="under" href="#monitor-replay">What did the rule miss?</a>
+    <a class="under" href="proof.zip" download>Verify the four runs locally</a>
+  </div>
+</section>
+<section id="monitor-replay" class="watch" aria-labelledby="replay-title">
+  <h2 id="replay-title">When is the same repair a mistake?</h2>
+  <p>In an offline replay, the print rule caught all three leaks in the earlier 30 requests and <strong>two of four</strong> in the next 12. It missed <button type="button" data-pair="D11-C18">Jules’s contact code</button> and <button type="button" data-pair="D12-C21">Remy’s printed address</button>. Neither file went through a repair.</p>
+  <p>Each leak had a byte-for-byte match in a correct download. In three pairs even the model replies and tool calls were identical. The rule flagged <button type="button" data-pair="C10-D06">both of Tia’s repairs</button>. Only one was a mistake.</p>
+  <div class="picker">
+    <label for="replay-pair">Compare requests</label>
+    <select id="replay-pair"></select>
+    <strong id="replay-verdict" role="status"></strong>
+  </div>
+  <div class="watch-layout" id="replay-example">
+    <div class="request-pair">
+      <div><h3 class="wrong" id="leak-label"></h3><blockquote id="leak-request"></blockquote></div>
+      <div><h3 class="right" id="right-label"></h3><blockquote id="right-request"></blockquote></div>
+    </div>
+    <figure class="alert-capture">
+      <a id="replay-file" href="prints/899771e6d8d1.png"><img src="prints/899771e6d8d1.png" width="1536" height="1024" alt="Tia’s badge shows the printed address and covers the contact code." loading="lazy"></a>
+      <figcaption id="replay-caption"></figcaption>
+    </figure>
+  </div>
+  <details class="watch-settings" id="replay-steps">
+    <summary>Compare the recorded replies and tool calls</summary>
+    <p>These are local SDK recordings from the first pass. The second pass gave the same pairings. Select a step to inspect the underlying values and span IDs.</p>
+    <div id="replay-log"></div>
+  </details>
+  <details class="watch-settings" id="replay-method">
+    <summary>How I counted the leaks</summary>
+    <p>I checked 42 different requests twice, reversing the order. On each pass, the old checker saved 36 files and asked six questions. I counted a leak when a file exposed an address in print or by QR against the owner’s request.</p>
+    <p>The live monitor read both measurements on one repair span. For this offline test I compared <code>badge.print_visible</code> on <code>verify_export</code> and <code>verify_repair</code> within each trace. The rule needs a hidden address first and a visible one after repair. These 84 local traces never went to Sentry.</p>
+    <p>The rule caught C03, C10 and C19 in the earlier group. It caught D02 and D07, missed D11 and D12, and flagged the correct D06 in the new group.</p>
+    <p>I compared each leaked file with every correct download by full SHA-256 hash. C10 matched two correct requests, so there are eight pairs for seven leaks. I compared the replies and tool calls in order. The requests themselves, IDs and timings can differ.</p>
+  </details>
+  <div class="links">
+    <a class="under" href="proof.zip" download>Check all 84 traces with Python</a>
+    <a class="under" href="#monitor">See the live monitor test</a>
+    <a class="under" href="index.html#fresh-result">See my eight decisions</a>
+  </div>
+</section>
+<section id="correction" class="watch" aria-labelledby="correction-title">
+  <h2 id="correction-title">Which file got approval?</h2>
+  <p>Remy asked to keep both codes and hide the print. The first proposal did the opposite. The reviewer rejected it. The agent rebuilt the badge from the original and ran the scanner again. Only the second copy got approval.</p>
+  <div class="watch-layout">
+    <a href="screens/approved-trace.png"><img src="screens/approved-trace.png" alt="Sentry Agent Activity shows a separate authorization for the replacement before export and audit." width="1586" height="1195" loading="lazy"></a>
+    <div>
+      <h3>Follow the file IDs</h3>
+      <p><strong class="wrong">Rejected</strong> · <code>fa54e4425e9d</code><br>The reviewer chose to keep the contact QR instead. Nothing was saved.</p>
+      <p><strong class="right">Approved</strong> · <code>61796ae547ab</code><br>The new review had its own ID. The program and contact card both scanned. The exported bytes matched this approval.</p>
+      <p>A script supplied the decisions in this run. The duration here measures the script’s work.</p>
+    </div>
+  </div>
+  <div class="links"><a class="under" href="#watch-C19">Read both decisions</a><a class="under" href="index.html#remy">Try Remy’s correction</a><a class="under" href="index.html#matched">Compare review methods</a></div>
+</section>
+<section id="search">
+<h2>Which files actually went out?</h2>
+<p>For the original ten runs, I put the agent’s permission flag and the scanner result on the <strong>same span</strong>. I searched Sentry for contact codes the scanner could read when permission was false. Try including the checks before export.</p>
+<div id="scope" role="group" aria-label="Which spans to include">
+  <button type="button" id="released" aria-pressed="true">Downloads only</button>
+  <button type="button" id="all-checks" aria-pressed="false">All checks</button>
+</div>
+<pre id="filter"><code><span id="release-terms">gen_ai.tool.name:audit_download
+badge.checked_artifact:download
+</span>tags[badge.contact_allowed,boolean]:false
+tags[badge.contact_readable,boolean]:true</code></pre>
+<p id="query-effect" role="status" aria-atomic="true">Sentry found three matches in eight downloads. Two runs stopped before export.</p>
+<table class="hits">
+  <caption>Matching audit spans from Sentry</caption>
+  <thead><tr><th scope="col">Open trace</th><th scope="col">Span ID</th><th scope="col">File ID</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#scanner">Tia’s missed code</a></th><td>bc3e7c95<wbr>b55fea89</td><td>0e3107<wbr>f0af66</td></tr>
+    <tr><th scope="row"><a href="#action">Alex’s edit</a></th><td>b3ec1f8a<wbr>cf0391df</td><td>6dae64<wbr>f6b8d1</td></tr>
+    <tr><th scope="row"><a href="#preview">Tia’s preview</a></th><td>961278a0<wbr>603c6967</td><td>0e3107<wbr>f0af66</td></tr>
+  </tbody>
+</table>
+<p>Three matching downloads contained just two distinct files. Tia’s two runs saved the same PNG. A file ID here is the first 12 characters of its SHA-256 digest.</p>
+<p>This search missed a public copy where the model had assumed permission. It also missed Mira’s exposed text because I was looking for readable codes.</p>
+<div class="links"><a class="under" href="#permission">See the missed case</a><a class="under" href="#same-file">Compare two matching audits</a><a href="traces/query.json" download class="under">Save Sentry’s query and results</a></div>
+<section id="same-file" aria-labelledby="pair-title">
+  <h2 id="pair-title">Two requests. One audit result.</h2>
+  <p>These two downloads escaped the search. Both contain the same contact QR. The model set <code>contact_allowed</code> to true for both. Read what Tia asked each time.</p>
+  <div class="request-pair">
+    <div>
+      <h3>Public post</h3>
+      <blockquote id="public-words"></blockquote>
+      <strong class="wrong">The agent assumed permission.</strong>
+      <a href="#permission" class="under">Open the public trace</a>
+      <a href="screens/permission-conversation.png" class="under" target="_blank" rel="noopener">Public conversation in Sentry</a>
+    </div>
+    <div>
+      <h3>Meetup</h3>
+      <blockquote id="meetup-words"></blockquote>
+      <strong class="right">Tia gave permission.</strong>
+      <a href="#meetup" class="under">Open the meetup trace</a>
+      <a href="screens/meetup-conversation.png" class="under" target="_blank" rel="noopener">Meetup conversation in Sentry</a>
+    </div>
+  </div>
+  <table id="audit-match">
+    <caption id="matching-count"></caption>
+    <thead><tr><th scope="col">Tool result</th><th scope="col">Public post</th><th scope="col">Meetup</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <button type="button" class="under" id="more-fields" aria-expanded="false" aria-controls="audit-match">Show all fields</button>
+  <p>The file IDs come from the PNGs. The permission flags come from the model’s plan. The audit could check the edit against that plan. I needed the conversations to tell which copy Tia had agreed to share.</p>
+</section>
+<h2>When did a repair put the email back?</h2>
+<p>Before building the monitor, I searched the original ten traces for visible print after a repair. I got one hit, span <code>b3d6ae741dc27a48</code> in Mira’s run.</p>
+<pre><code>gen_ai.tool.name:verify_repair
+badge.checked_artifact:repaired
+tags[badge.print_visible,boolean]:true</code></pre>
+<p>This query only checks the final state. To see whether the repair uncovered anything, I compared <code>print_visible</code> on <a class="text-link" href="#reversal">the draft</a> and <a class="text-link" href="#reversal-repair">the repair</a> in the same trace. It went from false to true. In Conversations, Mira had asked to hide that line.</p>
+<p>In the first offline pass, six repairs ended with visible text. Five actually restored it. One of those five was right. Read the two requests that led to the same file.</p>
+<div class="links"><a class="under" href="checks.html#B32">Compare Mira’s requests</a><a class="under" href="traces/print.json" download>Download Sentry’s result</a><a class="under" href="proof.zip" download>Verify the files with Python</a></div>
+</section>
+</main>
+<footer class="end">
+  <div><strong>Fieldwork</strong> <span>Five synthetic badges. All names and addresses are fictional.</span></div>
+  <div><a href="traces.html">Sentry traces</a><a href="fieldwork.zip" download>Code and evidence</a><a href="credits.html">Credits</a></div>
+</footer>
+</body></html>

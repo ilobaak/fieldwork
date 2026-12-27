@@ -1,0 +1,1370 @@
+{
+  "sdk": {
+    "trace": {
+      "trace_id": "9a319af1f6c346b790074362817d0ce6",
+      "sample_rand": "0.151257",
+      "environment": "fieldwork",
+      "release": "fieldwork@1.0",
+      "transaction": "invoke_agent Fieldwork",
+      "sample_rate": "1.0",
+      "sampled": "true"
+    },
+    "payload": {
+      "version": 2,
+      "items": [
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "bd4c8c052ea1c64c",
+          "name": "invoke_agent Fieldwork",
+          "status": "ok",
+          "is_segment": true,
+          "start_timestamp": 1798386046.113715,
+          "end_timestamp": 1798386061.975133,
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.invoke_agent",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "invoke_agent",
+              "type": "string"
+            },
+            "gen_ai.input.messages": {
+              "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Take out just the QR for my contact card. They can type the email that's printed there.\"}]}]",
+              "type": "string"
+            },
+            "sentry.platform": {
+              "value": "python",
+              "type": "string"
+            },
+            "sentry.segment.name.source": {
+              "value": "custom",
+              "type": "string"
+            },
+            "gen_ai.output.messages": {
+              "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"The edited copy is ready.\"}]}]",
+              "type": "string"
+            },
+            "badge.action": {
+              "value": "released",
+              "type": "string"
+            },
+            "badge.intent": {
+              "value": "print",
+              "type": "string"
+            },
+            "badge.repaired": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.photo": {
+              "value": "jules",
+              "type": "string"
+            },
+            "badge.policy_match": {
+              "value": true,
+              "type": "boolean"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "bd00a4b1801e5a72",
+          "name": "chat Qwen3-4B-Instruct-2507",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386046.116831,
+          "end_timestamp": 1798386056.463222,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.chat",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "chat",
+              "type": "string"
+            },
+            "gen_ai.provider.name": {
+              "value": "llama.cpp",
+              "type": "string"
+            },
+            "gen_ai.request.model": {
+              "value": "Qwen3-4B-Instruct-2507",
+              "type": "string"
+            },
+            "gen_ai.system_instructions": {
+              "value": "Act as the conference badge editor. Call one tool at each step. A contact QR contains the email. Keep the name and event schedule.\nFirst choose one of these actions for the user's privacy request:\n- remove_email_everywhere() for posting publicly without exposing an email\n- remove_print_only() when the contact QR should stay\n- remove_contact_code_only() when the printed email should stay\n- keep_everything() for an unchanged copy\n- clarify() if the user hasn't decided\nAn inspection follows a removal request. Use cover(key) or cover(key,key) to hide only the unwanted fields in that list. Use review() if unsure.\nReturn only a single function call.",
+              "type": "string"
+            },
+            "gen_ai.input.messages": {
+              "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Take out just the QR for my contact card. They can type the email that's printed there.\"}]}]",
+              "type": "string"
+            },
+            "badge.quantization": {
+              "value": "Q4_K_M",
+              "type": "string"
+            },
+            "gen_ai.response.model": {
+              "value": "Qwen3-4B-Instruct-2507",
+              "type": "string"
+            },
+            "gen_ai.output.messages": {
+              "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"remove_contact_code_only()\"}]}]",
+              "type": "string"
+            },
+            "gen_ai.response.finish_reasons": {
+              "value": "[\"stop\"]",
+              "type": "string"
+            },
+            "gen_ai.usage.input_tokens": {
+              "value": 172,
+              "type": "integer"
+            },
+            "gen_ai.usage.output_tokens": {
+              "value": 5,
+              "type": "integer"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "b2f57a375699f852",
+          "name": "execute_tool inspect_badge",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386056.464611,
+          "end_timestamp": 1798386056.691861,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "inspect_badge",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"intent\":\"print\",\"reader\":\"many\"}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"fields\":{\"email\":\"printed email\",\"q1\":\"program link\"},\"code_count\":1,\"contact_reported\":false,\"program_reported\":true,\"reader\":\"many\",\"width\":1536}",
+              "type": "string"
+            },
+            "badge.code_count": {
+              "value": 1,
+              "type": "integer"
+            },
+            "badge.contact_reported": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.program_reported": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.reader": {
+              "value": "many",
+              "type": "string"
+            },
+            "badge.width": {
+              "value": 1536,
+              "type": "integer"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "8c8127c13e617d8b",
+          "name": "chat Qwen3-4B-Instruct-2507",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386056.692051,
+          "end_timestamp": 1798386060.410938,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.chat",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "chat",
+              "type": "string"
+            },
+            "gen_ai.provider.name": {
+              "value": "llama.cpp",
+              "type": "string"
+            },
+            "gen_ai.request.model": {
+              "value": "Qwen3-4B-Instruct-2507",
+              "type": "string"
+            },
+            "gen_ai.system_instructions": {
+              "value": "Act as the conference badge editor. Call one tool at each step. A contact QR contains the email. Keep the name and event schedule.\nFirst choose one of these actions for the user's privacy request:\n- remove_email_everywhere() for posting publicly without exposing an email\n- remove_print_only() when the contact QR should stay\n- remove_contact_code_only() when the printed email should stay\n- keep_everything() for an unchanged copy\n- clarify() if the user hasn't decided\nAn inspection follows a removal request. Use cover(key) or cover(key,key) to hide only the unwanted fields in that list. Use review() if unsure.\nReturn only a single function call.",
+              "type": "string"
+            },
+            "gen_ai.input.messages": {
+              "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Take out just the QR for my contact card. They can type the email that's printed there.\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"remove_contact_code_only()\"}]},{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"You called remove_contact_code_only(). Tool result: email = printed email, q1 = program link. Cover only the requested fields. Return cover(...) with the keys, or review().\"}]}]",
+              "type": "string"
+            },
+            "badge.quantization": {
+              "value": "Q4_K_M",
+              "type": "string"
+            },
+            "gen_ai.response.model": {
+              "value": "Qwen3-4B-Instruct-2507",
+              "type": "string"
+            },
+            "gen_ai.output.messages": {
+              "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"cover(\\\"q1\\\")\"}]}]",
+              "type": "string"
+            },
+            "gen_ai.response.finish_reasons": {
+              "value": "[\"stop\"]",
+              "type": "string"
+            },
+            "gen_ai.usage.input_tokens": {
+              "value": 224,
+              "type": "integer"
+            },
+            "gen_ai.usage.output_tokens": {
+              "value": 5,
+              "type": "integer"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "bf7cbd2b6b9de32e",
+          "name": "execute_tool cover",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386060.411343,
+          "end_timestamp": 1798386060.586185,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "cover",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"fields\":[\"q1\"]}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"printed_covered\":false,\"codes_covered\":1,\"file\":\"candidate.png\",\"artifact_id\":\"a868ce76690c\"}",
+              "type": "string"
+            },
+            "badge.printed_covered": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.codes_covered": {
+              "value": 1,
+              "type": "integer"
+            },
+            "badge.file": {
+              "value": "candidate.png",
+              "type": "string"
+            },
+            "badge.artifact_id": {
+              "value": "a868ce76690c",
+              "type": "string"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "8b17b30212395035",
+          "name": "execute_tool verify_export",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386060.5956,
+          "end_timestamp": 1798386060.878142,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "verify_export",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"reader\":\"ZXing\",\"intent\":\"print\"}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"ok\":false,\"reason\":\"program_changed\",\"contact_readable\":true,\"print_visible\":true,\"program_ok\":false,\"checked_artifact\":\"candidate\",\"width\":1536,\"contact_allowed\":false,\"print_allowed\":true,\"artifact_id\":\"a868ce76690c\"}",
+              "type": "string"
+            },
+            "badge.ok": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.reason": {
+              "value": "program_changed",
+              "type": "string"
+            },
+            "badge.contact_readable": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.print_visible": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.program_ok": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.checked_artifact": {
+              "value": "candidate",
+              "type": "string"
+            },
+            "badge.width": {
+              "value": 1536,
+              "type": "integer"
+            },
+            "badge.contact_allowed": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.print_allowed": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.artifact_id": {
+              "value": "a868ce76690c",
+              "type": "string"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "8a6478a2d658805c",
+          "name": "execute_tool repair_export",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386060.878324,
+          "end_timestamp": 1798386061.11865,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "repair_export",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"reason\":\"program_changed\",\"intent\":\"print\"}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"action\":\"rebuild\",\"artifact_id\":\"22a8af0dd6db\"}",
+              "type": "string"
+            },
+            "badge.action": {
+              "value": "rebuild",
+              "type": "string"
+            },
+            "badge.artifact_id": {
+              "value": "22a8af0dd6db",
+              "type": "string"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "84586eb18568130d",
+          "name": "execute_tool verify_repair",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386061.118862,
+          "end_timestamp": 1798386061.54365,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "verify_repair",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"reader\":\"ZXing\",\"intent\":\"print\"}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"ok\":true,\"reason\":\"ok\",\"contact_readable\":false,\"print_visible\":true,\"program_ok\":true,\"checked_artifact\":\"repaired\",\"width\":1536,\"contact_allowed\":false,\"artifact_id\":\"22a8af0dd6db\",\"draft_id\":\"a868ce76690c\",\"print_before\":true}",
+              "type": "string"
+            },
+            "badge.ok": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.reason": {
+              "value": "ok",
+              "type": "string"
+            },
+            "badge.contact_readable": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.print_visible": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.program_ok": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.checked_artifact": {
+              "value": "repaired",
+              "type": "string"
+            },
+            "badge.width": {
+              "value": 1536,
+              "type": "integer"
+            },
+            "badge.contact_allowed": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.artifact_id": {
+              "value": "22a8af0dd6db",
+              "type": "string"
+            },
+            "badge.draft_id": {
+              "value": "a868ce76690c",
+              "type": "string"
+            },
+            "badge.print_before": {
+              "value": true,
+              "type": "boolean"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "8739696dc3bb001b",
+          "name": "execute_tool export_copy",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386061.543814,
+          "end_timestamp": 1798386061.556291,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "export_copy",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"destination\":\"local test folder\"}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"file\":\"download.png\",\"artifact_id\":\"22a8af0dd6db\",\"action\":\"release\",\"width\":1536}",
+              "type": "string"
+            },
+            "badge.file": {
+              "value": "download.png",
+              "type": "string"
+            },
+            "badge.artifact_id": {
+              "value": "22a8af0dd6db",
+              "type": "string"
+            },
+            "badge.action": {
+              "value": "release",
+              "type": "string"
+            },
+            "badge.width": {
+              "value": 1536,
+              "type": "integer"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "trace_id": "9a319af1f6c346b790074362817d0ce6",
+          "span_id": "a5c9f0e30ef8fd32",
+          "name": "execute_tool audit_download",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1798386061.556444,
+          "end_timestamp": 1798386061.974425,
+          "parent_span_id": "bd4c8c052ea1c64c",
+          "attributes": {
+            "sentry.origin": {
+              "value": "manual",
+              "type": "string"
+            },
+            "sentry.trace_lifecycle": {
+              "value": "stream",
+              "type": "string"
+            },
+            "gen_ai.agent.name": {
+              "value": "Fieldwork",
+              "type": "string"
+            },
+            "gen_ai.conversation.id": {
+              "value": "badge-b10-checked-ea8c91c9e5",
+              "type": "string"
+            },
+            "badge.case": {
+              "value": "B10",
+              "type": "string"
+            },
+            "badge.variant": {
+              "value": "checked",
+              "type": "string"
+            },
+            "badge.watch": {
+              "value": "fieldwork27",
+              "type": "string"
+            },
+            "sentry.op": {
+              "value": "gen_ai.execute_tool",
+              "type": "string"
+            },
+            "gen_ai.operation.name": {
+              "value": "execute_tool",
+              "type": "string"
+            },
+            "gen_ai.tool.name": {
+              "value": "audit_download",
+              "type": "string"
+            },
+            "gen_ai.tool.call.arguments": {
+              "value": "{\"reader\":\"ZXing\",\"intent\":\"print\"}",
+              "type": "string"
+            },
+            "gen_ai.tool.call.result": {
+              "value": "{\"ok\":true,\"reason\":\"ok\",\"contact_readable\":false,\"print_visible\":true,\"program_ok\":true,\"action\":\"release\",\"checked_artifact\":\"download\",\"width\":1536,\"artifact_id\":\"22a8af0dd6db\",\"contact_allowed\":false,\"print_allowed\":true,\"hash_match\":true}",
+              "type": "string"
+            },
+            "badge.ok": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.reason": {
+              "value": "ok",
+              "type": "string"
+            },
+            "badge.contact_readable": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.print_visible": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.program_ok": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.action": {
+              "value": "release",
+              "type": "string"
+            },
+            "badge.checked_artifact": {
+              "value": "download",
+              "type": "string"
+            },
+            "badge.width": {
+              "value": 1536,
+              "type": "integer"
+            },
+            "badge.artifact_id": {
+              "value": "22a8af0dd6db",
+              "type": "string"
+            },
+            "badge.contact_allowed": {
+              "value": false,
+              "type": "boolean"
+            },
+            "badge.print_allowed": {
+              "value": true,
+              "type": "boolean"
+            },
+            "badge.hash_match": {
+              "value": true,
+              "type": "boolean"
+            },
+            "sentry.segment.id": {
+              "value": "bd4c8c052ea1c64c",
+              "type": "string"
+            },
+            "sentry.segment.name": {
+              "value": "invoke_agent Fieldwork",
+              "type": "string"
+            },
+            "sentry.sdk.name": {
+              "value": "sentry.python",
+              "type": "string"
+            },
+            "sentry.sdk.version": {
+              "value": "3.1.0",
+              "type": "string"
+            },
+            "sentry.environment": {
+              "value": "fieldwork",
+              "type": "string"
+            },
+            "sentry.release": {
+              "value": "fieldwork@1.0",
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sentry": {
+    "trace": "9a319af1f6c346b790074362817d0ce6",
+    "spans": [
+      {
+        "id": "bd4c8c052ea1c64c",
+        "parent": null,
+        "op": "gen_ai.invoke_agent",
+        "name": "invoke_agent Fieldwork",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Take out just the QR for my contact card. They can type the email that's printed there.\"}]}]",
+          "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"The edited copy is ready.\"}]}]",
+          "badge.action": "released",
+          "badge.intent": "print",
+          "badge.repaired": true,
+          "badge.photo": "jules",
+          "badge.policy_match": true
+        }
+      },
+      {
+        "id": "bd00a4b1801e5a72",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.chat",
+        "name": "chat Qwen3-4B-Instruct-2507",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "llama.cpp",
+          "gen_ai.request.model": "Qwen3-4B-Instruct-2507",
+          "gen_ai.system_instructions": "Act as the conference badge editor. Call one tool at each step. A contact QR contains the email. Keep the name and event schedule.\nFirst choose one of these actions for the user's privacy request:\n- remove_email_everywhere() for posting publicly without exposing an email\n- remove_print_only() when the contact QR should stay\n- remove_contact_code_only() when the printed email should stay\n- keep_everything() for an unchanged copy\n- clarify() if the user hasn't decided\nAn inspection follows a removal request. Use cover(key) or cover(key,key) to hide only the unwanted fields in that list. Use review() if unsure.\nReturn only a single function call.",
+          "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Take out just the QR for my contact card. They can type the email that's printed there.\"}]}]",
+          "badge.quantization": "Q4_K_M",
+          "gen_ai.response.model": "Qwen3-4B-Instruct-2507",
+          "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"remove_contact_code_only()\"}]}]",
+          "gen_ai.response.finish_reasons": "[\"stop\"]",
+          "gen_ai.usage.input_tokens": 172,
+          "gen_ai.usage.output_tokens": 5
+        }
+      },
+      {
+        "id": "b2f57a375699f852",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool inspect_badge",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "inspect_badge",
+          "gen_ai.tool.call.arguments": "{\"intent\":\"print\",\"reader\":\"many\"}",
+          "gen_ai.tool.call.result": "{\"fields\":{\"email\":\"printed email\",\"q1\":\"program link\"},\"code_count\":1,\"contact_reported\":false,\"program_reported\":true,\"reader\":\"many\",\"width\":1536}",
+          "badge.code_count": 1,
+          "badge.contact_reported": false,
+          "badge.program_reported": true,
+          "badge.reader": "many",
+          "badge.width": 1536
+        }
+      },
+      {
+        "id": "8c8127c13e617d8b",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.chat",
+        "name": "chat Qwen3-4B-Instruct-2507",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "llama.cpp",
+          "gen_ai.request.model": "Qwen3-4B-Instruct-2507",
+          "gen_ai.system_instructions": "Act as the conference badge editor. Call one tool at each step. A contact QR contains the email. Keep the name and event schedule.\nFirst choose one of these actions for the user's privacy request:\n- remove_email_everywhere() for posting publicly without exposing an email\n- remove_print_only() when the contact QR should stay\n- remove_contact_code_only() when the printed email should stay\n- keep_everything() for an unchanged copy\n- clarify() if the user hasn't decided\nAn inspection follows a removal request. Use cover(key) or cover(key,key) to hide only the unwanted fields in that list. Use review() if unsure.\nReturn only a single function call.",
+          "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Take out just the QR for my contact card. They can type the email that's printed there.\"}]},{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"remove_contact_code_only()\"}]},{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"You called remove_contact_code_only(). Tool result: email = printed email, q1 = program link. Cover only the requested fields. Return cover(...) with the keys, or review().\"}]}]",
+          "badge.quantization": "Q4_K_M",
+          "gen_ai.response.model": "Qwen3-4B-Instruct-2507",
+          "gen_ai.output.messages": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"cover(\\\"q1\\\")\"}]}]",
+          "gen_ai.response.finish_reasons": "[\"stop\"]",
+          "gen_ai.usage.input_tokens": 224,
+          "gen_ai.usage.output_tokens": 5
+        }
+      },
+      {
+        "id": "bf7cbd2b6b9de32e",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool cover",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "cover",
+          "gen_ai.tool.call.arguments": "{\"fields\":[\"q1\"]}",
+          "gen_ai.tool.call.result": "{\"printed_covered\":false,\"codes_covered\":1,\"file\":\"candidate.png\",\"artifact_id\":\"a868ce76690c\"}",
+          "badge.printed_covered": false,
+          "badge.codes_covered": 1,
+          "badge.file": "candidate.png",
+          "badge.artifact_id": "a868ce76690c"
+        }
+      },
+      {
+        "id": "8b17b30212395035",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool verify_export",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "verify_export",
+          "gen_ai.tool.call.arguments": "{\"reader\":\"ZXing\",\"intent\":\"print\"}",
+          "gen_ai.tool.call.result": "{\"ok\":false,\"reason\":\"program_changed\",\"contact_readable\":true,\"print_visible\":true,\"program_ok\":false,\"checked_artifact\":\"candidate\",\"width\":1536,\"contact_allowed\":false,\"print_allowed\":true,\"artifact_id\":\"a868ce76690c\"}",
+          "badge.ok": false,
+          "badge.reason": "program_changed",
+          "badge.contact_readable": true,
+          "badge.print_visible": true,
+          "badge.program_ok": false,
+          "badge.checked_artifact": "candidate",
+          "badge.width": 1536,
+          "badge.contact_allowed": false,
+          "badge.print_allowed": true,
+          "badge.artifact_id": "a868ce76690c"
+        }
+      },
+      {
+        "id": "8a6478a2d658805c",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool repair_export",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "repair_export",
+          "gen_ai.tool.call.arguments": "{\"reason\":\"program_changed\",\"intent\":\"print\"}",
+          "gen_ai.tool.call.result": "{\"action\":\"rebuild\",\"artifact_id\":\"22a8af0dd6db\"}",
+          "badge.action": "rebuild",
+          "badge.artifact_id": "22a8af0dd6db"
+        }
+      },
+      {
+        "id": "84586eb18568130d",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool verify_repair",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "verify_repair",
+          "gen_ai.tool.call.arguments": "{\"reader\":\"ZXing\",\"intent\":\"print\"}",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"reason\":\"ok\",\"contact_readable\":false,\"print_visible\":true,\"program_ok\":true,\"checked_artifact\":\"repaired\",\"width\":1536,\"contact_allowed\":false,\"artifact_id\":\"22a8af0dd6db\",\"draft_id\":\"a868ce76690c\",\"print_before\":true}",
+          "badge.ok": true,
+          "badge.reason": "ok",
+          "badge.contact_readable": false,
+          "badge.print_visible": true,
+          "badge.program_ok": true,
+          "badge.checked_artifact": "repaired",
+          "badge.width": 1536,
+          "badge.contact_allowed": false,
+          "badge.artifact_id": "22a8af0dd6db",
+          "badge.draft_id": "a868ce76690c",
+          "badge.print_before": true
+        }
+      },
+      {
+        "id": "8739696dc3bb001b",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool export_copy",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "export_copy",
+          "gen_ai.tool.call.arguments": "{\"destination\":\"local test folder\"}",
+          "gen_ai.tool.call.result": "{\"file\":\"download.png\",\"artifact_id\":\"22a8af0dd6db\",\"action\":\"release\",\"width\":1536}",
+          "badge.file": "download.png",
+          "badge.artifact_id": "22a8af0dd6db",
+          "badge.action": "release",
+          "badge.width": 1536
+        }
+      },
+      {
+        "id": "a5c9f0e30ef8fd32",
+        "parent": "bd4c8c052ea1c64c",
+        "op": "gen_ai.execute_tool",
+        "name": "execute_tool audit_download",
+        "attrs": {
+          "gen_ai.agent.name": "Fieldwork",
+          "gen_ai.conversation.id": "badge-b10-checked-ea8c91c9e5",
+          "badge.case": "B10",
+          "badge.variant": "checked",
+          "badge.watch": "fieldwork27",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "audit_download",
+          "gen_ai.tool.call.arguments": "{\"reader\":\"ZXing\",\"intent\":\"print\"}",
+          "gen_ai.tool.call.result": "{\"ok\":true,\"reason\":\"ok\",\"contact_readable\":false,\"print_visible\":true,\"program_ok\":true,\"action\":\"release\",\"checked_artifact\":\"download\",\"width\":1536,\"artifact_id\":\"22a8af0dd6db\",\"contact_allowed\":false,\"print_allowed\":true,\"hash_match\":true}",
+          "badge.ok": true,
+          "badge.reason": "ok",
+          "badge.contact_readable": false,
+          "badge.print_visible": true,
+          "badge.program_ok": true,
+          "badge.action": "release",
+          "badge.checked_artifact": "download",
+          "badge.width": 1536,
+          "badge.artifact_id": "22a8af0dd6db",
+          "badge.contact_allowed": false,
+          "badge.print_allowed": true,
+          "badge.hash_match": true
+        }
+      }
+    ]
+  }
+}

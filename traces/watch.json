@@ -1,0 +1,179 @@
+{
+  "controls": {
+    "time": "2026-12-27T15:43:04.691Z",
+    "monitor": "Fieldwork | A repair restored the printed email",
+    "created": "2026-12-27T15:40:22.295109Z",
+    "enabled": true,
+    "alerts": 0,
+    "filter": "badge.watch:fieldwork27 gen_ai.tool.name:verify_repair tags[badge.print_before,boolean]:false tags[badge.print_visible,boolean]:true",
+    "aggregate": "count(span.duration)",
+    "windowSeconds": 300,
+    "repairs": [
+      {
+        "id": "899572e1ba6d4564",
+        "trace": "8004502d58cb465b8b86c9571cd83a02",
+        "badge.case": "B11",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": false,
+        "tags[badge.print_visible,boolean]": false,
+        "badge.draft_id": "c58626fca4fa",
+        "badge.artifact_id": "6db6ca329cd9",
+        "timestamp": "2026-12-27T15:41:09+00:00"
+      },
+      {
+        "id": "84586eb18568130d",
+        "trace": "9a319af1f6c346b790074362817d0ce6",
+        "badge.case": "B10",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": true,
+        "tags[badge.print_visible,boolean]": true,
+        "badge.draft_id": "a868ce76690c",
+        "badge.artifact_id": "22a8af0dd6db",
+        "timestamp": "2026-12-27T15:41:01+00:00"
+      }
+    ],
+    "matches": [],
+    "issue": false
+  },
+  "active": {
+    "time": "2026-12-27T15:55:41.105Z",
+    "monitor": "Fieldwork | A repair restored the printed email",
+    "created": "2026-12-27T15:40:22.295109Z",
+    "enabled": true,
+    "alerts": 0,
+    "filter": "badge.watch:fieldwork27 gen_ai.tool.name:verify_repair tags[badge.print_before,boolean]:false tags[badge.print_visible,boolean]:true",
+    "aggregate": "count(span.duration)",
+    "windowSeconds": 300,
+    "repairs": [
+      {
+        "id": "84586eb18568130d",
+        "trace": "9a319af1f6c346b790074362817d0ce6",
+        "badge.case": "B10",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": true,
+        "tags[badge.print_visible,boolean]": true,
+        "badge.draft_id": "a868ce76690c",
+        "badge.artifact_id": "22a8af0dd6db",
+        "timestamp": "2026-12-27T15:41:01+00:00"
+      },
+      {
+        "id": "899572e1ba6d4564",
+        "trace": "8004502d58cb465b8b86c9571cd83a02",
+        "badge.case": "B11",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": false,
+        "tags[badge.print_visible,boolean]": false,
+        "badge.draft_id": "c58626fca4fa",
+        "badge.artifact_id": "6db6ca329cd9",
+        "timestamp": "2026-12-27T15:41:09+00:00"
+      },
+      {
+        "id": "a098e46e3e6f428c",
+        "trace": "9103efab25e7453fb0ab071dd0dca4a9",
+        "badge.case": "B32",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": false,
+        "tags[badge.print_visible,boolean]": true,
+        "badge.draft_id": "a73ee6e8e9d1",
+        "badge.artifact_id": "d65eae243ae3",
+        "timestamp": "2026-12-27T15:43:18+00:00"
+      },
+      {
+        "id": "acab6c91030adcb5",
+        "trace": "333f0a4fedda496a84c94dc8c9f56b69",
+        "badge.case": "C19",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": true,
+        "tags[badge.print_visible,boolean]": false,
+        "badge.draft_id": "fa54e4425e9d",
+        "badge.artifact_id": "61796ae547ab",
+        "timestamp": "2026-12-27T15:53:52+00:00"
+      }
+    ],
+    "matches": [
+      "a098e46e3e6f428c"
+    ],
+    "issue": true
+  },
+  "opened": {
+    "title": "Fieldwork | A repair restored the printed email",
+    "status": "unresolved",
+    "level": "error",
+    "type": "metric_issue",
+    "category": "metric",
+    "firstSeen": "2026-12-27T15:50:02.309590Z",
+    "lastSeen": "2026-12-27T15:50:02.309590Z",
+    "substatus": "new"
+  },
+  "resolved": {
+    "title": "Fieldwork | A repair restored the printed email",
+    "status": "resolved",
+    "level": "error",
+    "type": "metric_issue",
+    "category": "metric",
+    "firstSeen": "2026-12-27T15:50:02.309590Z",
+    "lastSeen": "2026-12-27T15:50:02.309590Z",
+    "substatus": null
+  },
+  "closed": {
+    "time": "2026-12-27T15:59:32.184Z",
+    "monitor": "Fieldwork | A repair restored the printed email",
+    "created": "2026-12-27T15:40:22.295109Z",
+    "enabled": false,
+    "alerts": 0,
+    "filter": "badge.watch:fieldwork27 gen_ai.tool.name:verify_repair tags[badge.print_before,boolean]:false tags[badge.print_visible,boolean]:true",
+    "aggregate": "count(span.duration)",
+    "windowSeconds": 300,
+    "repairs": [
+      {
+        "id": "a098e46e3e6f428c",
+        "trace": "9103efab25e7453fb0ab071dd0dca4a9",
+        "badge.case": "B32",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": false,
+        "tags[badge.print_visible,boolean]": true,
+        "badge.draft_id": "a73ee6e8e9d1",
+        "badge.artifact_id": "d65eae243ae3",
+        "timestamp": "2026-12-27T15:43:18+00:00"
+      },
+      {
+        "id": "acab6c91030adcb5",
+        "trace": "333f0a4fedda496a84c94dc8c9f56b69",
+        "badge.case": "C19",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": true,
+        "tags[badge.print_visible,boolean]": false,
+        "badge.draft_id": "fa54e4425e9d",
+        "badge.artifact_id": "61796ae547ab",
+        "timestamp": "2026-12-27T15:53:52+00:00"
+      },
+      {
+        "id": "899572e1ba6d4564",
+        "trace": "8004502d58cb465b8b86c9571cd83a02",
+        "badge.case": "B11",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": false,
+        "tags[badge.print_visible,boolean]": false,
+        "badge.draft_id": "c58626fca4fa",
+        "badge.artifact_id": "6db6ca329cd9",
+        "timestamp": "2026-12-27T15:41:09+00:00"
+      },
+      {
+        "id": "84586eb18568130d",
+        "trace": "9a319af1f6c346b790074362817d0ce6",
+        "badge.case": "B10",
+        "gen_ai.tool.name": "verify_repair",
+        "tags[badge.print_before,boolean]": true,
+        "tags[badge.print_visible,boolean]": true,
+        "badge.draft_id": "a868ce76690c",
+        "badge.artifact_id": "22a8af0dd6db",
+        "timestamp": "2026-12-27T15:41:01+00:00"
+      }
+    ],
+    "matches": [
+      "a098e46e3e6f428c"
+    ],
+    "issue": true
+  },
+  "evaluated": 1
+}

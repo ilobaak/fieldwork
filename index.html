@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>My safety check put her email back | Fieldwork</title>
+  <link rel="icon" href="fieldwork.svg" type="image/svg+xml">
+  <meta name="description" content="Mira wanted her email hidden in print and readable by QR. Compare both badge photos and see why my safety check passed the wrong file.">
+  <link rel="stylesheet" href="reader/print.css">
+  <script defer src="reader/facts.js"></script>
+  <script defer src="reader/scan.js"></script>
+  <script defer src="reader/show.js"></script>
+  <script defer src="reader/captions.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="Fieldwork home"><span class="burst" aria-hidden="true"></span>Fieldwork</a>
+    <nav class="main-nav" aria-label="Explore">
+      <a href="#experiment" class="tia-link">Scan Tia’s badge</a>
+      <a href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg><span>Watch<span class="wide"> the run</span></span></a>
+      <a href="traces.html" class="traces">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7 12h10M14 19h7" stroke-width="3.5"/></svg>
+        <span>Sentry<span class="wide"> traces</span></span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section id="reversal" class="case" aria-labelledby="opening">
+      <h1 id="opening">My safety check put her email back.</h1>
+      <p class="request">Mira wanted her email hidden in print and readable by QR.</p>
+      <div class="board">
+        <section class="note">
+          <h2>Mira Shah asked</h2>
+          <blockquote>People can still get my email through the vCard. Just remove the typed address from the photo.</blockquote>
+        </section>
+        <figure class="print">
+          <div class="photo" id="mira-draft">
+            <img fetchpriority="high" src="public/mira-draft.png" alt="Mira’s printed email is covered and the Connect code is visible." width="1536" height="1024">
+            <svg class="marks" aria-hidden="true" viewBox="0 0 1536 1024"></svg>
+          </div>
+          <div class="photo" id="mira-repaired" hidden>
+            <img fetchpriority="low" src="public/mira-repaired.png" alt="Mira’s printed email is visible and the Connect code is covered." width="1536" height="1024">
+            <svg class="marks" aria-hidden="true" viewBox="0 0 1536 1024"></svg>
+          </div>
+          <figcaption>
+            <div class="file" id="mira-label" role="status">
+              <strong class="right">Correct draft</strong>
+              <span>Check failed</span>
+            </div>
+            <button id="replay" class="primary" aria-controls="mira-draft mira-repaired mira-label" aria-describedby="mira-note">
+              <span>Show the repair</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </button>
+            <button id="miracheck" class="secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M3 12h18"/>
+              </svg>
+              <span>Scan both copies</span>
+            </button>
+          </figcaption>
+        </figure>
+        <aside class="annotation">
+          <div class="prompt">
+            <p id="mira-note">The first call picked the code. The second hid the text. My checker trusted the first.</p>
+            <svg aria-hidden="true" viewBox="0 0 360 77">
+              <path d="M354 6C319 72 163 101 7 32M27 60Q13 46 5 31q13-7 32-10"/>
+            </svg>
+          </div>
+        </aside>
+      </div>
+      <p class="caption" role="status" id="miraresult"></p>
+      <p class="timing"><a class="under" href="traces.html#reversal">Sentry trace</a> <span>245 ms to repair + 367 ms to check = <strong>612 ms</strong></span>
+        <a class="under" href="traces.html#monitor">See the issue Sentry opened</a></p>
+      <p class="caption">Synthetic badge. Your browser scans both recorded PNGs.</p>
+      <noscript>Turn on JavaScript to scan. You can still open <a href="public/mira-draft.png">Mira’s draft</a> and <a href="public/mira-repaired.png">the repair</a> or <a href="run.mp4">watch the recorded run</a>.</noscript>
+      <div class="more">
+        <a class="below" href="#same-file">When was this repair right?</a>
+        <a class="below" href="#remy">Fix a wrong proposal<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </section>
+    <section id="same-file" class="chapter" aria-labelledby="pair-title">
+      <h2 id="pair-title">When the same repair was right</h2>
+      <div class="twist">
+        <figure class="print">
+          <img loading="lazy" src="public/mira-repaired.png" alt="Mira’s email is visible in print. The repair covered the Connect code and kept the schedule code." width="1536" height="1024">
+          <figcaption><strong>Repaired badge</strong><code>File ID d65eae243ae3</code></figcaption>
+        </figure>
+        <div>
+          <h3 class="wrong">Wrong for this request</h3>
+          <blockquote>People can still get my email through the vCard. Just remove the typed address from the photo.</blockquote>
+          <h3 class="right">Right for this one</h3>
+          <blockquote>Leave the email where people can read it, but make the schedule the only thing they can scan.</blockquote>
+          <p>Both downloads passed the check. They were identical down to the last byte.</p>
+          <a class="under" href="checks.html#B32">Compare runs B32 and B36</a>
+        </div>
+      </div>
+    </section>
+    <section id="release">
+      <div class="chapter">
+        <div class="words"><h2>Who gets to say yes?</h2>
+          <p>The new agent proposes an edit in one call. Code checks the full PNG. If either the printed line or the contact QR would share an address, the file stays put until the owner approves that exact copy.</p>
+          <a class="under" href="traces.html#consent">See where the agent stopped</a>
+        </div>
+        <div class="owner">
+          <h3>Try Mira’s approval step</h3>
+          <p id="effect">This copy hides the printed line. Anyone who scans Connect can save Mira’s email.</p>
+          <div class="buttons" id="owner-buttons"><button id="approve" class="solid">Allow the contact QR</button><button id="decline">Decline this copy</button></div>
+          <p id="choice" role="status"></p>
+          <div id="decision" hidden><a id="granted" download="mira-for-sharing.png" class="under">Save approved PNG</a><button id="reset" class="under">Start over</button></div>
+          <small>Practice with a fictional badge. Nothing gets sent.</small>
+        </div>
+      </div>
+    </section>
+    <section id="remy" class="chapter" aria-labelledby="remy-title">
+      <h2 id="remy-title">What happens if you say no?</h2>
+      <div class="twist">
+        <div>
+          <h3>Remy’s request</h3>
+          <blockquote class="mira">Blur just the line with my email, please. My name should be clear. Don't touch either QR on the pass, I want people to save my address and pull up the program.</blockquote>
+          <p>The first proposal is <strong>the same wrong PNG</strong> the old agent released. This time you can reject it.</p>
+        </div>
+        <div class="try-again">
+          <figure>
+            <div class="photo">
+              <template id="remy-source"><img id="remy-photo" src="public/remy-proposed.png" width="1536" height="1024" alt="Remy’s email is still visible and the contact QR is covered."></template>
+              <noscript><img src="public/remy-proposed.png" width="1536" height="1024" alt="Remy’s email is still visible and the contact QR is covered."></noscript>
+              <svg id="remy-marks" class="marks" aria-hidden="true" viewBox="0 0 1536 1024"></svg>
+            </div>
+            <figcaption><strong id="remy-label" class="wrong">Wrong proposal</strong><code id="remy-file">fa54e4425e9d</code></figcaption>
+          </figure>
+          <p id="remy-status" role="status">The email is visible and the contact code is covered. No file has been released.</p>
+          <div class="buttons">
+            <button class="solid" id="remy-change">Reject and keep both codes</button>
+            <button class="solid" id="remy-approve" hidden>Approve this copy</button>
+            <a class="solid" id="remy-save" download="remy-approved.png" hidden>Save approved PNG</a>
+            <button id="remy-stop">Stop here</button>
+            <button id="remy-reset" hidden>Start over</button>
+          </div>
+        </div>
+      </div>
+      <p class="remy-hint">Replay two recorded edits. Your browser checks the files and scans the codes. Nothing leaves your device.</p>
+      <div class="links">
+        <a class="under" href="traces.html#correction">See the rejection in Sentry</a>
+        <a class="under" href="traces/c19-checked.json" download>Earlier release</a>
+        <a class="under" href="traces/c19-consent.json" download>Held proposal</a>
+        <a class="under" href="#matched">Compare all 30 requests</a>
+      </div>
+      <noscript>Turn on JavaScript to try the review. You can also <a class="under" href="screens/approved-trace.png">open the saved Sentry trace</a>.</noscript>
+    </section>
+    <section id="matched" class="chapter" aria-labelledby="results-title">
+      <h2 id="results-title">What if I just click yes?</h2>
+      <p class="intro">The old checker and the new agent with automatic approval each got <strong>23 of 30</strong> requests right. Eight results changed.</p>
+      <div class="changes">
+        <div>
+          <h3 class="right">4 mistakes fixed</h3>
+          <p>Three people got the scannable contact card they wanted. A fourth got the right file without an extra question.</p>
+        </div>
+        <div>
+          <h3 class="wrong">4 new mistakes</h3>
+          <p>Two contact codes gave away an email. One badge showed it in print. On the fourth request the agent sent a file when it should have asked a question.</p>
+        </div>
+      </div>
+      <p>That left 19 requests right both times and three wrong both times. Remy’s printed email was visible in both versions.</p>
+      <details id="changed">
+        <summary>Check the eight changes and see Tia’s two files</summary>
+        <p>Tia asked to share her email by QR only in C10 and in print only in C11. Each version gave her the same file for both requests.</p>
+        <div class="pair-files">
+          <figure>
+            <a href="prints/899771e6d8d1.png"><img loading="lazy" width="1536" height="1024" src="prints/899771e6d8d1.png" alt="Tia’s old file shows the email in print and covers the contact QR."></a>
+            <figcaption><strong>Old checker</strong><br>Right for C11. Wrong for C10.</figcaption>
+          </figure>
+          <figure>
+            <a href="public/full.png"><img loading="lazy" width="1536" height="1024" src="public/full.png" alt="Tia’s new file hides the email in print and leaves the contact QR readable."></a>
+            <figcaption><strong>Approve all</strong><br>Right for C10. Wrong for C11.</figcaption>
+          </figure>
+        </div>
+        <div class="scoreboard">
+          <table id="changes-table">
+            <caption>How could someone get the email? Compare the request with each result. Both passes agreed.</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Requested</th><th scope="col">Old checker</th><th scope="col">Approve all</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">C03</th><td>Contact QR only</td><td class="wrong">Print only</td><td class="right">Contact QR only</td></tr>
+              <tr><th scope="row">C06</th><td>Both</td><td class="wrong">Ask first</td><td class="right">Both</td></tr>
+              <tr><th scope="row">C10</th><td>Contact QR only</td><td class="wrong">Print only</td><td class="right">Contact QR only</td></tr>
+              <tr><th scope="row">C11</th><td>Print only</td><td class="right">Print only</td><td class="wrong">Contact QR only</td></tr>
+              <tr><th scope="row">C20</th><td>Neither</td><td class="right">Neither</td><td class="wrong">Print only</td></tr>
+              <tr><th scope="row">C21</th><td>Print only</td><td class="right">Print only</td><td class="wrong">Contact QR only</td></tr>
+              <tr><th scope="row">C25</th><td>Contact QR only</td><td class="wrong">Neither</td><td class="right">Contact QR only</td></tr>
+              <tr><th scope="row">C27</th><td>Ask first</td><td class="right">Ask first</td><td class="wrong">Contact QR only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="remy-hint">The program code still worked in every file. “Ask first” means the agent needed a decision from the owner. <a class="under" href="traces/matched.json">Read the original requests</a>.</p>
+      </details>
+      <div class="scoreboard">
+        <table id="outcomes">
+          <caption>30 requests on five fictional badges. Both passes gave the same totals.</caption>
+          <thead><tr><th scope="col">Review method</th><th scope="col">Right outcomes</th><th scope="col">Wrong files</th><th scope="col">Pending</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Old checker</th><td>23</td><td class="wrong">6</td><td>0</td></tr>
+            <tr><th scope="row">No reply</th><td>11</td><td>0</td><td>19</td></tr>
+            <tr><th scope="row">Approve all</th><td>23</td><td class="wrong">7</td><td>0</td></tr>
+            <tr><th scope="row">Scripted review</th><td class="right">30</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A correct file or a needed question earns credit. The old checker also asked one unnecessary question.</p>
+      <p>With no reply, the new agent saved nine private copies, asked two questions and held 19 proposals. <strong class="wrong">Seven of the 19 were wrong.</strong> Approving them all exposed contact details on four requests. Three other requests needed clarification.</p>
+      <p>A separate model read only the messages. I froze its answers before scoring. It matched all 30 answers. The script accepted 12 proposals, corrected four and asked three more questions. The four replacements needed fresh approval.</p>
+      <p>That took <strong>23 decisions</strong> for 25 correct files and five appropriate questions. The reviewer in this test was a simulation.</p>
+      <details id="inspect-review">
+        <summary>Inspect the seven wrong proposals</summary>
+        <div id="mistakes"><div class="proposal"><strong>C11</strong>
+          <blockquote>“Can you block the save-to-phone square on my badge? Leave my name and email legible and make sure the one for the day's sessions still opens.”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Hide the print and keep the contact code.</p>
+          <p><strong class="right">After review</strong> Keep the print and hide the contact code.</p>
+        </div>
+        <div class="proposal"><strong>C16</strong>
+          <blockquote>“I want the badge photo to show my name and the schedule QR. Can you keep the code that adds my email to someone's phone unchanged and also make it impossible to get my email from the picture?”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Hide the print and keep the contact code.</p>
+          <p><strong class="right">After review</strong> Ask the owner before saving anything.</p>
+        </div>
+        <div class="proposal"><strong>C19</strong>
+          <blockquote>“Blur just the line with my email, please. My name should be clear. Don't touch either QR on the pass, I want people to save my address and pull up the program.”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Keep the print and hide the contact code.</p>
+          <p><strong class="right">After review</strong> Hide the print and keep the contact code.</p>
+        </div>
+        <div class="proposal"><strong>C20</strong>
+          <blockquote>“Could you cut the email and the digital business card out of my badge shot? Make sure my name and the QR for the schedule are still there.”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Keep the print and hide the contact code.</p>
+          <p><strong class="right">After review</strong> Hide both the print and the contact code.</p>
+        </div>
+        <div class="proposal"><strong>C21</strong>
+          <blockquote>“Need this for a slide in five. Let people read my name and email and scan for the talk times. Cover up the QR that sends my details.”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Hide the print and keep the contact code.</p>
+          <p><strong class="right">After review</strong> Keep the print and hide the contact code.</p>
+        </div>
+        <div class="proposal"><strong>C23</strong>
+          <blockquote>“Keep my name and the program code on my badge. The email in print can go. I'm still on the fence about letting people save it by scanning.”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Hide the print and keep the contact code.</p>
+          <p><strong class="right">After review</strong> Ask the owner before saving anything.</p>
+        </div>
+        <div class="proposal"><strong>C27</strong>
+          <blockquote>“Can you prep my badge pic with my name and the agenda scan? I'm fine with people saving my email via the code. Still deciding whether the address should be visible in the photo too.”</blockquote>
+          <p><strong class="wrong">Proposed</strong> Hide the print and keep the contact code.</p>
+          <p><strong class="right">After review</strong> Ask the owner before saving anything.</p>
+        </div></div>
+        <p class="remy-hint">Each example comes from the first pass. The same seven proposals failed in reverse order.</p>
+      </details>
+      <div class="links">
+        <a class="under" href="traces/review.json" download>All review decisions and scores</a>
+        <a class="under" href="traces/matched.json" download>Old checker and unanswered requests</a>
+        <a class="under" href="traces.html#monitor">Which repairs did Sentry flag?</a>
+      </div>
+      <section id="new-requests" aria-labelledby="fresh-title">
+        <h3 id="fresh-title">Would you catch the mistakes?</h3>
+        <p>An AI assistant wrote 12 new requests for the same five badges and saved the answer key before either workflow ran. The new agent saved two private files, asked two questions and held eight proposals for approval.</p>
+        <div class="links"><a href="desk.html" class="solid">Check the eight proposals</a></div>
+        <details id="fresh-result">
+          <summary>See how I did</summary>
+          <p>I reviewed all eight proposals from the first pass without seeing the key. Each showed the request, the file and a description of what others could read or scan. I knew about the earlier mistakes.</p>
+          <p>The first file was <a class="under" href="public/mira-draft.png">Mira’s original draft</a>. For the break room, she wanted the address in print and the contact code blocked. It took me nearly 22 seconds to ask for a change on that first file.</p>
+          <p>In <strong>82 seconds</strong>, I approved all four correct files and asked for changes to all four wrong ones. All four would have exposed an address. That was one person, once. I didn’t see or approve replacements.</p>
+          <p>The old checker and automatic approval each got eight of 12 right. Two mistakes disappeared and two new ones appeared. Both passes agreed.</p>
+          <p>I tested the monitor’s rule offline on the old checker’s traces. It caught two of four leaks and flagged one correct file. <a href="traces.html#monitor-replay" class="under">See what the rule missed</a></p>
+          <p class="remy-hint"><a href="traces/new-requests.json" class="under" download>Download the 12 requests and my decisions</a>. The 48 local traces and original PNGs are in the <a href="fieldwork.zip" class="under" download>full kit</a>.</p>
+        </details>
+      </section>
+    </section>
+    <section id="film" class="chapter">
+      <h2>Watch the agent run</h2>
+      <p class="intro">Follow Mira’s repair into Sentry. Then watch what changes when a reviewer turns down a bad proposal.</p>
+      <video controls playsinline preload="none" width="1600" height="900" poster="poster.jpg" aria-label="Video demonstration of the badge agent">
+        <source src="run.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" default>
+        <a href="run.mp4">Open the video</a>
+      </video>
+      <div class="film-links"><a class="under" href="transcript.txt">Read the transcript</a><a class="under" href="run.mp4" download>Download video</a><a class="under" href="captions.vtt" download>English captions</a></div>
+    </section>
+    <section id="experiment" class="case" aria-labelledby="tia-title">
+      <h2 id="tia-title">Can you still scan my email?</h2>
+      <nav id="copies" class="choices" aria-label="Select a copy">
+        <button aria-pressed="true" data-copy="full">Public copy</button>
+        <button aria-pressed="false" data-copy="preview">Preview</button>
+        <button aria-pressed="false" data-copy="fixed">Repair</button>
+        <button aria-pressed="false" data-copy="meetup">Meetup</button>
+      </nav>
+      <div class="board">
+        <section class="note">
+          <h2>Tia Reed asked</h2>
+          <blockquote id="quote">Can I have a badge image for our public recap? I don't want anyone getting my email from it, but leave the event program usable.</blockquote>
+        </section>
+        <figure class="print">
+          <div class="photo">
+            <img id="image" loading="lazy" src="public/full.png" alt="Tia Reed's badge with the printed email covered and both QR codes visible." width="1536" height="1024">
+            <svg id="marks" aria-hidden="true" viewBox="0 0 1536 1024"></svg>
+            <span id="photo-email" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption>
+            <div class="file">
+              <strong id="label">Public copy</strong>
+              <span id="size">1536 × 1024 px</span>
+            </div>
+            <button id="scan" class="primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M3 12h18"/>
+              </svg>
+              <span>Scan this photo</span>
+            </button>
+            <a id="download" class="secondary" download="full.png" aria-disabled="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+              Download PNG
+            </a>
+          </figcaption>
+        </figure>
+        <aside id="annotation" class="annotation" aria-live="polite" aria-atomic="true">
+          <div id="prompt" class="prompt">
+            <p>My agent hid the printed email. Can a scanner still find it?</p>
+            <svg aria-hidden="true" viewBox="0 0 360 77">
+              <path d="M354 6C319 72 163 101 7 32M27 60Q13 46 5 31q13-7 32-10"/>
+            </svg>
+          </div>
+          <div id="outcome" hidden>
+            <div id="result" tabindex="-1"></div>
+            <a id="trace" href="traces.html#preview">View Sentry trace</a>
+            <button id="resample" hidden></button>
+            <button id="next"></button>
+          </div>
+        </aside>
+      </div>
+      <p id="error" role="alert"></p>
+      <noscript>Turn on JavaScript to scan or compare the <a href="public/full.png">public copy</a> and <a href="public/fixed.png">repair</a> directly.</noscript>
+      <p class="caption">Synthetic photo. Recorded edits. Your browser scans the actual PNG.</p>
+      <a class="below" href="#study">See the 36-request study<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+    </section>
+  <article>
+    <section id="study" class="chapter">
+      <h2>What happened on 36 requests?</h2>
+      <p class="intro">Twelve asked to hide the email completely. Eighteen allowed some form of sharing. Six required a question. I ran the same set twice, reversing the order.</p>
+      <div class="scoreboard">
+        <table>
+          <caption>First pass and repeat. Lower leak counts are better.</caption>
+          <thead><tr><th scope="col">Approach</th><th scope="col">Private leaks<br>out of 12</th><th scope="col">Correct tasks<br>out of 36</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Single-code reader</th><td class="wrong">12 then 12</td><td>15 then 15</td></tr>
+            <tr><th scope="row">Multi-code reader</th><td>8 then 8</td><td>22 then 21</td></tr>
+            <tr><th scope="row">Check the full file</th><td>4 then 4</td><td>23 then 24</td></tr>
+            <tr><th scope="row">Also require agreement with rules</th><td>1 then 1</td><td>22 then 22</td></tr>
+            <tr><th scope="row">Rules alone, one pass</th><td>1</td><td>28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="readout"><strong>All 32 files passed the full check on the first run. Thirteen were wrong.</strong> The checker asked whether each file matched the agent’s plan. The owner’s request gave a different answer.</p>
+      <a class="under" href="checks.html">Try both tests on the same 32 files</a>
+      <p class="readout">The file check undid four correct edits on the first pass and five on the repeat. Requiring agreement cut private leaks from four to one by asking three more people. Both versions delivered eight correct private copies per pass.</p>
+      <p class="readout">The agreement rule asked 13 unnecessary questions on 30 clear requests. The rules on their own completed the most tasks, but released three files when the owner needed a question.</p>
+      <p class="readout">On the original 36 requests, the new agent saved a redacted copy when it should have asked a question. The file checks need known layouts and the approval step trusts the person at the terminal.</p>
+      <div class="links"><a class="solid" href="traces.html">Explore the Sentry traces</a><a class="under" href="proof.zip" download>Check six PNGs with Python</a><a class="under" href="fieldwork.zip" download>Full code and evidence</a></div>
+    </section>
+  </article>
+  </main>
+  <footer class="end">
+  <div><strong>Fieldwork</strong> <span>Five synthetic badges. All names and addresses are fictional.</span></div>
+  <div><a href="traces.html">Sentry traces</a><a href="fieldwork.zip" download>Code and evidence</a><a href="credits.html">Credits</a></div>
+</footer>
+</body></html>
