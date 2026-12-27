@@ -71,6 +71,7 @@ $('begin').onclick = () => {
   $('begin').disabled = true;
   show();
 };
+$('begin').disabled = false;
 $('reload').onclick = show;
 $('choice').onchange = () => { $('next').disabled = false; };
 $('pause').onclick = () => {
